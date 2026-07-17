@@ -1,0 +1,57 @@
+You are working in the uploaded `mhd-saucer-prototype-designer` repository.
+
+Read `AGENTS.md`, `README.md`, `docs/EQUATION_SPEC.md`, `docs/VALIDATION_CASES.md`, and `docs/CODEX_HANDOFF.md` before editing.
+
+This is a standalone prototype MHD saucer design tool for 0.3-4.0 m test articles. Ignore evidence-pack / corpus integration for now. Do not add dependencies on any external MHD document/evidence repository.
+
+Goal for this Codex run:
+Stabilize the repo. Do not add features yet.
+
+Context:
+- Critical prototype size range: 0.3-4.0 m diameter.
+- 10 m cases are scaling references only.
+- Tethered mode excludes external power supply mass but includes tether loss, supported tether mass, and measurement-contamination flags.
+- Untethered mode includes onboard energy/power mass in the mass-power closure loop.
+- Randomized complete four-state B/I blocks and the F_BI interaction contrast are primary; fixed-current B-reversal is secondary.
+- Ideal/manual presets must remain clearly marked as idealized assumptions, not real engineering claims.
+
+Runtime setup:
+Use the smallest reproducible environment. If an environment already exists, reuse it.
+
+Recommended commands:
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -e .[dev]
+pytest
+streamlit run app/streamlit_app.py
+
+Instructions:
+1. Inspect repo structure and read the instruction docs listed above.
+2. Install dependencies if needed.
+3. Run `pytest`.
+4. Fix only packaging, import, typing, or simple implementation errors needed to make tests pass.
+5. After tests pass, verify `streamlit run app/streamlit_app.py` starts.
+6. Do not redesign the physics model.
+7. Do not add evidence-pack support.
+8. Do not broadly refactor.
+9. Do not add new features until existing tests pass and the app boots.
+10. Do not remove or weaken validation tests.
+
+Subagent guidance:
+Because credits are limited, do not spawn subagents by default. If tests fail in more than one independent area, you may spawn at most two bounded subagents:
+- Runtime/test subagent: inspect environment, packaging, imports, and app boot failures.
+- Physics/regression subagent: verify any fixes preserve equations, hover-tier logic, tether/untethered handling, and scaling-reference assumptions.
+Wait for both before making final edits. Do not use subagents for new feature work in this run.
+
+Done when:
+- tests pass or failures are clearly explained,
+- app start status is reported,
+- files changed are listed,
+- any remaining blockers are listed.
+
+Report:
+1. tests passed/failed,
+2. commands run,
+3. files changed,
+4. app start status,
+5. remaining blockers.

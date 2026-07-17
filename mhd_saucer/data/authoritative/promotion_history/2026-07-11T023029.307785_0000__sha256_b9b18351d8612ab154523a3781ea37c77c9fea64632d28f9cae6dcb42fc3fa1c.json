@@ -1,0 +1,204 @@
+{
+  "accepted_record": {
+    "accepted_package_path": "MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826__sha256_b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c.zip",
+    "accepted_state_changed": false,
+    "accepted_zip_sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c",
+    "accepted_zip_size_bytes": 336180,
+    "canonical_payload_sha256": "fc2e2bea80a868269986402f6563488c9392e1d509997607de20c446ab4ec194",
+    "comparison_classification": "scientific_state_unchanged_with_evidence_or_corpus_changes",
+    "confirmatory_boundary": {
+      "pressure_Pa": null,
+      "status": "unresolved"
+    },
+    "decision_policy_version": "3.0.0",
+    "export_channel": "candidate_export",
+    "golden_case_result": {
+      "case_count": 19,
+      "identity_check_count": 190,
+      "mapped_case_count": 19,
+      "passed": true,
+      "shared_field_mismatch_count": 0,
+      "unique_case_count": 19
+    },
+    "golden_cases_sha256": "af4745b60dcfa025a9833e3b016795b06016fb300519f60339e4dc7fddc142f8",
+    "model_version": "3.0.0",
+    "package_id": "MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826",
+    "package_version": "1.0.1",
+    "physical_build_authorized": false,
+    "physical_build_state": "locked_not_authorized",
+    "pilot_inventory": {
+      "data_tables": 8,
+      "human_institutional_inputs": 5,
+      "mandatory_controls": 10,
+      "measurement_groups": 8
+    },
+    "previous_accepted_package": {
+      "path": "MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1__sha256_0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28.zip",
+      "sha256": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28"
+    },
+    "production_outcome": "real_diagnostic_data_required",
+    "promotion_history_path": "promotion_history/2026-07-11T023029.307785_0000__sha256_b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c.json",
+    "promotion_note": "Accept validated candidate b9b18351: scientific state, canonical core, golden cases, pilot contract, and integration mappings unchanged; evidence/package-health payloads refreshed.",
+    "promotion_timestamp": "2026-07-11T02:30:29.307785+00:00",
+    "promotion_tool_version": "1.1.0",
+    "provisional_checkout": {
+      "area_m2": [
+        0.05,
+        0.1
+      ],
+      "force_N": [
+        1.0,
+        2.0
+      ],
+      "pressure_Pa": 20.0
+    },
+    "registry_version": "1.0.0",
+    "restricted_document_count": 0,
+    "rollback_package": {
+      "path": "MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1__sha256_0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28.zip",
+      "sha256": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28"
+    },
+    "schema_version": "3.0.0",
+    "scientific_state_sha256": "2a3b1403d35332d63ce1b106b0201968387ec078664e14303f1cf4ab1e906b6e",
+    "source_candidate": {
+      "path": "C:\\Users\\jarod\\Documents\\MHD\\exports\\candidate\\MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826.zip",
+      "sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c"
+    },
+    "source_pdf_count": 0,
+    "stage0_validation_summary": {
+      "archive_file_count": 125,
+      "canonical_boundary_rows": 240,
+      "checksum_row_count": 124,
+      "lineage_rows": 56,
+      "manifest_payload_count": 123,
+      "required_python_files": 15,
+      "restricted_document_count": 0,
+      "source_pdf_count": 0,
+      "status": "passed",
+      "verifier_exit_code": 0,
+      "verifier_stdout": "checksum_verification=pass",
+      "zip_sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c",
+      "zip_size_bytes": 336180
+    }
+  },
+  "comparison": {
+    "accepted_component_hashes": {
+      "authoritative_repo": "07b8705a26ef745900546d457f3c1389963acfb1fa8fbb3d18cb418a031c66d8",
+      "canonical_scientific_payload": "edcf1e5d61f644b638f6f8494c56e4925e9acf1ccefebf4785072041cac9d333",
+      "checksums": "498ec585b3c29fdabd403b88d6b2a924a7396d9bb23288c85bc89129f317fc5e",
+      "decision_boundary": "e388e20e66352d6337c975ab2e94433bb37236e95ef89f825823c4a3b4736490",
+      "golden_cases": "af4745b60dcfa025a9833e3b016795b06016fb300519f60339e4dc7fddc142f8",
+      "integration_mapping": "ffcd2427b1cd41f9df0d2aca52ea167095e386ac41099d736d39519592f5ac5a",
+      "integration_schema": "597d689eecc1eadfe8b23c78620a5226a25a08fcffbc01c7f845c57a888ca7cc",
+      "lineage": "21094dbec6a4494fa455f47f325aadb60186be6d24e35f0842142705c833b017",
+      "manifest": "f439fb5df69abcf607650baeb454498150064acba66dc4ab6714277d158a0ef6",
+      "package_health_report": "ac3aae5992f226cc1c92cd9fee099ac79664f383273d2ee2320ad435813c0fb2",
+      "pilot_contract": "bb64fd972fdc907a6ce1d542b857aff4729a0c1b57160ed088649c4abc187b5c",
+      "scientific_state": "2a3b1403d35332d63ce1b106b0201968387ec078664e14303f1cf4ab1e906b6e",
+      "zip": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28"
+    },
+    "accepted_path": "C:\\Users\\jarod\\Documents\\MHD\\mhd-saucer-prototype-designer\\mhd_saucer\\data\\authoritative\\MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1__sha256_0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28.zip",
+    "accepted_sha256": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28",
+    "candidate_component_hashes": {
+      "authoritative_repo": "6e1011715cedeebd04069d7e91681ca549eb52ae5fa650ef4cc2e2d3ac9466e8",
+      "canonical_scientific_payload": "edcf1e5d61f644b638f6f8494c56e4925e9acf1ccefebf4785072041cac9d333",
+      "checksums": "fa1c048c986125d83722b6f45e285f14d9e0ec07ef4394d8bfebdfee19007055",
+      "decision_boundary": "e388e20e66352d6337c975ab2e94433bb37236e95ef89f825823c4a3b4736490",
+      "golden_cases": "af4745b60dcfa025a9833e3b016795b06016fb300519f60339e4dc7fddc142f8",
+      "integration_mapping": "ffcd2427b1cd41f9df0d2aca52ea167095e386ac41099d736d39519592f5ac5a",
+      "integration_schema": "597d689eecc1eadfe8b23c78620a5226a25a08fcffbc01c7f845c57a888ca7cc",
+      "lineage": "21094dbec6a4494fa455f47f325aadb60186be6d24e35f0842142705c833b017",
+      "manifest": "bdddfa577e06f2b2159affc38af823ea75c35dc5e368a6a09091826d5b1611f6",
+      "package_health_report": "2c777002f539b2432b319925390dde4771f584a4153bb938baff7fd68ae95839",
+      "pilot_contract": "bb64fd972fdc907a6ce1d542b857aff4729a0c1b57160ed088649c4abc187b5c",
+      "scientific_state": "2a3b1403d35332d63ce1b106b0201968387ec078664e14303f1cf4ab1e906b6e",
+      "zip": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c"
+    },
+    "candidate_path": "C:\\Users\\jarod\\Documents\\MHD\\exports\\candidate\\MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826.zip",
+    "candidate_sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c",
+    "canonical_payload_matches": true,
+    "changed_payload_paths": [
+      "CHECKSUMS_SHA256.csv",
+      "IMPORT_ACCEPTANCE_CRITERIA.md",
+      "MANIFEST.json",
+      "README_START_HERE.md",
+      "authoritative_repo/data/decision/project_package_health.csv",
+      "export/stage1_prototype_evidence_pack_v3.json",
+      "validation/EXPORT_VALIDATION_REPORT.json"
+    ],
+    "classification": "scientific_state_unchanged_with_evidence_or_corpus_changes",
+    "decision_boundary_matches": true,
+    "golden_cases_match": true,
+    "integration_mapping_matches": true,
+    "integration_schema_matches": true,
+    "lineage_matches": true,
+    "pilot_inventory_matches": true,
+    "reason": "Scientific state, canonical core, golden cases, pilot contract, and integration mappings are unchanged; evidence or corpus-derived package payloads changed.",
+    "scientific_state_matches": true
+  },
+  "event": "promotion",
+  "history_version": "1.0.0",
+  "previous_record": {
+    "accepted_package_path": "MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1__sha256_0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28.zip",
+    "accepted_state_changed": false,
+    "accepted_zip_sha256": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28",
+    "accepted_zip_size_bytes": 331197,
+    "canonical_payload_sha256": "13b30698bb88506d4ed9b559ad9a0b00abb90871e029760c8968a59dea2ee7e5",
+    "comparison_classification": null,
+    "confirmatory_boundary": {
+      "pressure_Pa": null,
+      "status": "unresolved"
+    },
+    "decision_policy_version": "3.0.0",
+    "export_channel": null,
+    "golden_case_result": null,
+    "golden_cases_sha256": "af4745b60dcfa025a9833e3b016795b06016fb300519f60339e4dc7fddc142f8",
+    "model_version": "3.0.0",
+    "package_id": "MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1",
+    "package_version": "1.0.1",
+    "physical_build_authorized": false,
+    "physical_build_state": "locked_not_authorized",
+    "pilot_inventory": null,
+    "previous_accepted_package": {
+      "path": null,
+      "sha256": null
+    },
+    "production_outcome": "real_diagnostic_data_required",
+    "promotion_history_path": null,
+    "promotion_note": "Initial immutable prototype acceptance of the validated 0782 packaging-only regeneration; scientific state unchanged.",
+    "promotion_timestamp": "2026-07-11T01:45:55.804927+00:00",
+    "promotion_tool_version": null,
+    "provisional_checkout": {
+      "area_m2": [
+        0.05,
+        0.1
+      ],
+      "force_N": [
+        1.0,
+        2.0
+      ],
+      "pressure_Pa": 20.0
+    },
+    "registry_version": "1.0.0",
+    "restricted_document_count": 0,
+    "rollback_package": {
+      "path": null,
+      "sha256": null
+    },
+    "schema_version": "3.0.0",
+    "scientific_state_sha256": "2a3b1403d35332d63ce1b106b0201968387ec078664e14303f1cf4ab1e906b6e",
+    "source_candidate": {
+      "path": null,
+      "sha256": null
+    },
+    "source_pdf_count": 0,
+    "stage0_validation_summary": null
+  },
+  "promotion_status": "promoted",
+  "promotion_timestamp": "2026-07-11T02:30:29.307785+00:00",
+  "promotion_tool_version": "1.1.0",
+  "source_candidate": {
+    "path": "C:\\Users\\jarod\\Documents\\MHD\\exports\\candidate\\MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826.zip",
+    "sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c"
+  }
+}

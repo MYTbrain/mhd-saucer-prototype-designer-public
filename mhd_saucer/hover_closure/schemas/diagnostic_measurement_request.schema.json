@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mhd:prototype-designer:diagnostic-measurement-request:1.0.0",
+  "title": "Rich Hover Closure Diagnostic Measurement Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "schema_version",
+    "created_at_utc",
+    "canonical_state_hash",
+    "prototype_package_sha256",
+    "selected_candidate_id",
+    "diagnostic_target",
+    "candidate_hover_target",
+    "confirmatory_estimator",
+    "condition_definitions",
+    "randomization_policy",
+    "block_policy",
+    "superblock_policy",
+    "polarity_identity_registry",
+    "measurement_design_requirements",
+    "repeat_count_policy",
+    "block_analysis",
+    "accepted_measurement_ids",
+    "accepted_control_ids",
+    "confirmatory_extension_measurement_ids",
+    "confirmatory_extension_control_ids",
+    "institutional_input_ids",
+    "role_ids",
+    "expected_table_names",
+    "measurement_envelopes",
+    "input_evidence_map",
+    "artifact_classes",
+    "uncertainty_objectives",
+    "outcome_update_rules",
+    "search_completeness",
+    "unresolved_variables",
+    "root_set",
+    "production_outcome",
+    "physical_build_state",
+    "physical_build_authorized",
+    "authoritative"
+  ],
+  "properties": {
+    "request_id": {"type": "string", "pattern": "^DMR-[A-F0-9]{24}$"},
+    "schema_version": {"const": "1.0.0"},
+    "created_at_utc": {"type": "string", "minLength": 1},
+    "canonical_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "prototype_package_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "selected_candidate_id": {"type": "string", "pattern": "^HC-[A-F0-9]{24}$"},
+    "diagnostic_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pressure_Pa", "force_N", "active_area_m2", "role"],
+      "properties": {
+        "pressure_Pa": {"const": 20.0},
+        "force_N": {"const": 2.0},
+        "active_area_m2": {"const": 0.1},
+        "role": {"const": "diagnostic_only_not_hover_objective"}
+      }
+    },
+    "candidate_hover_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete_system_mass_kg",
+        "active_area_m2",
+        "required_hover_force_N",
+        "required_hover_pressure_Pa",
+        "derivation_status",
+        "fixture_policy",
+        "fixture_area_m2",
+        "fixture_force_N",
+        "fixture_force_mapping_N"
+      ],
+      "properties": {
+        "complete_system_mass_kg": {"type": "number", "exclusiveMinimum": 0},
+        "active_area_m2": {"type": "number", "exclusiveMinimum": 0},
+        "required_hover_force_N": {"type": "number", "exclusiveMinimum": 0},
+        "required_hover_pressure_Pa": {"type": "number", "exclusiveMinimum": 0},
+        "derivation_status": {
+          "enum": ["verified_fixed_point_reassembly", "modeled_reference_not_a_fixed_point"]
+        },
+        "fixture_policy": {"const": "smallest_declared_stationary_fixture_area"},
+        "fixture_area_m2": {"const": 0.05},
+        "fixture_force_N": {"type": "number", "exclusiveMinimum": 0},
+        "fixture_force_mapping_N": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["area_0p05_m2", "area_0p10_m2"],
+          "properties": {
+            "area_0p05_m2": {"type": "number", "exclusiveMinimum": 0},
+            "area_0p10_m2": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "confirmatory_estimator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formula_id",
+        "formula",
+        "ordered_condition_ids",
+        "ordered_coefficients",
+        "coefficient_divisor",
+        "required_polarity_identity_fields",
+        "block_completeness_rule",
+        "randomization_profile_id",
+        "seed_custody_owner",
+        "seed_commitment_required",
+        "prototype_generates_execution_seed",
+        "prototype_generates_final_schedule",
+        "schedule_identity_owner",
+        "blinding_policy",
+        "decoding_policy",
+        "block_is_analysis_unit",
+        "secondary_decompositions",
+        "required_null"
+      ],
+      "properties": {
+        "formula_id": {"const": "four_state_bi_interaction_contrast_v1"},
+        "formula": {"const": "[F(+B,+I)-F(-B,+I)-F(+B,-I)+F(-B,-I)]/4"},
+        "ordered_condition_ids": {
+          "const": ["B_POS_I_POS", "B_NEG_I_POS", "B_POS_I_NEG", "B_NEG_I_NEG"]
+        },
+        "ordered_coefficients": {"const": [1.0, -1.0, -1.0, 1.0]},
+        "coefficient_divisor": {"const": 4.0},
+        "required_polarity_identity_fields": {"const": ["magnetic_polarity", "current_polarity"]},
+        "block_completeness_rule": {"const": "all_four_signed_polarity_states_exactly_once"},
+        "randomization_profile_id": {"const": "dpm_secure_randomized_complete_bi_block_v1"},
+        "seed_custody_owner": {"const": "diagnostic_program_manager"},
+        "seed_commitment_required": {"const": true},
+        "prototype_generates_execution_seed": {"const": false},
+        "prototype_generates_final_schedule": {"const": false},
+        "schedule_identity_owner": {"const": "diagnostic_program_manager"},
+        "blinding_policy": {"type": "string", "minLength": 1},
+        "decoding_policy": {"type": "string", "minLength": 1},
+        "block_is_analysis_unit": {"const": true},
+        "secondary_decompositions": {"type": "array", "minItems": 3},
+        "required_null": {"const": "J parallel B null"}
+      }
+    },
+    "condition_definitions": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/condition"}
+    },
+    "randomization_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "randomization_profile_id",
+        "all_four_conditions_required",
+        "complete_block_rule",
+        "requested_superblock_count",
+        "blocks_per_superblock",
+        "state_count_balance_required",
+        "ordinal_position_balance_required",
+        "equal_absolute_magnetic_field_required",
+        "equal_absolute_current_required",
+        "polarity_identity_required",
+        "blinded_condition_labels_required",
+        "seed_custody_owner",
+        "seed_commitment_required",
+        "prototype_generates_execution_seed",
+        "prototype_generates_final_schedule",
+        "schedule_identity_owner",
+        "controlled_decoding_owner"
+      ],
+      "properties": {
+        "randomization_profile_id": {"const": "dpm_secure_randomized_complete_bi_block_v1"},
+        "all_four_conditions_required": {"const": true},
+        "complete_block_rule": {"const": "all_four_signed_polarity_states_exactly_once"},
+        "requested_superblock_count": {"type": "integer", "minimum": 1},
+        "blocks_per_superblock": {"const": 4},
+        "state_count_balance_required": {"const": true},
+        "ordinal_position_balance_required": {"const": true},
+        "equal_absolute_magnetic_field_required": {"const": true},
+        "equal_absolute_current_required": {"const": true},
+        "polarity_identity_required": {"const": true},
+        "blinded_condition_labels_required": {"const": true},
+        "seed_custody_owner": {"const": "diagnostic_program_manager"},
+        "seed_commitment_required": {"const": true},
+        "prototype_generates_execution_seed": {"const": false},
+        "prototype_generates_final_schedule": {"const": false},
+        "schedule_identity_owner": {"const": "diagnostic_program_manager"},
+        "controlled_decoding_owner": {"const": "diagnostic_program_manager"}
+      }
+    },
+    "block_policy": {"type": "object", "minProperties": 3},
+    "superblock_policy": {"type": "object", "minProperties": 4},
+    "polarity_identity_registry": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/condition"}
+    },
+    "measurement_design_requirements": {"type": "object", "minProperties": 8},
+    "repeat_count_policy": {"const": "derived_from_measured_pilot_variance_not_fixed"},
+    "block_analysis": {"type": "object", "minProperties": 4},
+    "accepted_measurement_ids": {"$ref": "#/$defs/idArray"},
+    "accepted_control_ids": {"$ref": "#/$defs/idArray"},
+    "confirmatory_extension_measurement_ids": {"$ref": "#/$defs/idArray"},
+    "confirmatory_extension_control_ids": {"$ref": "#/$defs/idArray"},
+    "institutional_input_ids": {"$ref": "#/$defs/idArray"},
+    "role_ids": {"$ref": "#/$defs/idArray"},
+    "expected_table_names": {"$ref": "#/$defs/idArray"},
+    "measurement_envelopes": {"type": "object", "minProperties": 8},
+    "input_evidence_map": {"type": "object", "minProperties": 4},
+    "artifact_classes": {"type": "array", "minItems": 5, "uniqueItems": true, "items": {"type": "string"}},
+    "uncertainty_objectives": {"type": "object", "minProperties": 3},
+    "outcome_update_rules": {
+      "type": "object",
+      "required": ["positive", "null", "artifact_dominated"]
+    },
+    "search_completeness": {
+      "type": "object",
+      "required": [
+        "study_complete",
+        "bounded_outcome",
+        "outcome_codes",
+        "candidate_search_audit",
+        "candidate_closure_verification",
+        "selection_status"
+      ]
+    },
+    "unresolved_variables": {"type": "array", "items": {"type": "string"}},
+    "threshold_support": {"type": ["object", "null"]},
+    "root_set": {"type": "object", "minProperties": 8},
+    "production_outcome": {"const": "real_diagnostic_data_required"},
+    "physical_build_state": {"const": "locked_not_authorized"},
+    "physical_build_authorized": {"const": false},
+    "authoritative": {"const": false}
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition_id", "magnetic_polarity", "current_polarity", "contrast_coefficient"],
+      "properties": {
+        "condition_id": {"enum": ["B_POS_I_POS", "B_NEG_I_POS", "B_POS_I_NEG", "B_NEG_I_NEG"]},
+        "magnetic_polarity": {"enum": [-1, 1]},
+        "current_polarity": {"enum": [-1, 1]},
+        "contrast_coefficient": {"enum": [-0.25, 0.25]}
+      }
+    },
+    "idArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+test_goals:
+  force_demo:
+    label: "Measurable B-reversible force demo"
+    target_pressure_Pa: 10
+    hover_required: false
+  pressure_density_demo:
+    label: "Pressure-density demonstration"
+    target_pressure_Pa: 100
+    hover_required: false
+  tethered_hover:
+    label: "Tethered hover attempt"
+    hover_required: true
+    power_architecture: tethered_external
+  burst_untethered_hover:
+    label: "Burst untethered hover"
+    hover_required: true
+    power_architecture: onboard_pulse
+    duration_s: 5
+  sustained_untethered_hover:
+    label: "Sustained untethered hover"
+    hover_required: true
+    power_architecture: onboard_battery
+    duration_s: 60

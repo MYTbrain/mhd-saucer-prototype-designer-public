@@ -1,0 +1,17 @@
+measurement_setups:
+  precision_load_cell:
+    label: "Precision load cell"
+    force_noise_N: 0.001
+    emi_penalty_factor: 5
+  pendulum_balance:
+    label: "Pendulum thrust balance"
+    force_noise_N: 0.01
+    emi_penalty_factor: 2
+  rugged_scale:
+    label: "Rugged scale / platform"
+    force_noise_N: 0.1
+    emi_penalty_factor: 3
+  coarse_hover_observation:
+    label: "Coarse hover / visual lift observation"
+    force_noise_N: 1.0
+    emi_penalty_factor: 1

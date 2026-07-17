@@ -1,0 +1,6 @@
+name: "10 m scaling reference"
+diameter_m: 10.0
+active_area_fraction: 1.0
+mass_kg: 1000
+pressure_target_Pa: 125
+scaling_reference: true

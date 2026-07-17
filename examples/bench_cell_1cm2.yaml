@@ -1,0 +1,8 @@
+name: "Bench cell 1 cm²"
+diameter_m: 0.011284
+active_area_fraction: 1.0
+pressure_target_Pa: 1250
+plasma_method: potassium_seeded_hot_air
+magnetic_system: ndfeb_halbach
+current_drive: direct_electrodes
+power_architecture: tethered_external

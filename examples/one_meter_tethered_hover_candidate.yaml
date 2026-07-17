@@ -1,0 +1,8 @@
+name: "1 m tethered hover candidate"
+diameter_m: 1.0
+active_area_fraction: 0.6
+pressure_target_Pa: 125
+plasma_method: potassium_seeded_hot_air
+magnetic_system: ndfeb_halbach
+current_drive: direct_electrodes
+power_architecture: tethered_external

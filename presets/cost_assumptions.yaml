@@ -1,0 +1,53 @@
+cost_assumptions:
+  base:
+    dry_structure_cost_per_kg_usd: 180
+    fabrication_multiplier: 2.0
+    generic_field_system_cost_per_kg_usd: 300
+    ndfeb_magnet_cost_per_kg_usd: 120
+    copper_coil_cost_per_kg_usd: 35
+    resistive_coil_fabrication_multiplier: 3.0
+    pulsed_copper_coil_multiplier: 6.0
+    hts_rebco_proxy_cost_per_kg_usd: 6000
+    cryogenic_support_base_cost_usd: 85000
+    cryogenic_support_cost_per_kg_usd: 1800
+    power_electronics_cost_per_kW_usd: 300
+    external_supply_cost_per_kW_usd: 180
+    pulsed_capacitor_cost_per_kJ_usd: 120
+    battery_system_cost_per_kg_usd: 500
+    instrumentation_control_base_cost_usd: 18000
+    instrumentation_cost_per_kg_usd: 1200
+    electrode_channel_base_cost_usd: 6000
+    electrode_channel_cost_per_m2_usd: 9000
+    segmented_electrode_multiplier: 1.8
+    inductive_drive_multiplier: 2.5
+    thermal_support_cost_per_kg_usd: 900
+    tether_cable_cost_per_m_usd: 180
+    idealized_placeholder_cost_usd: 10000
+    plasma_system_base_cost_usd:
+      unseeded_ehd: 5000
+      ns_dbd: 12000
+      rf_assisted_seeded: 30000
+      potassium_seeded_hot_air: 45000
+      arc_seeded_mhd: 70000
+      ideal_manual: 10000
+      current: 20000
+  modes:
+    rough_default_estimates:
+      label: Rough default estimates
+      mode_multiplier: 1.0
+      confidence: medium
+      low_range_multiplier: 0.55
+      high_range_multiplier: 1.9
+    optimistic_surplus_build:
+      label: Optimistic / surplus build
+      mode_multiplier: 0.75
+      confidence: low
+      low_range_multiplier: 0.45
+      high_range_multiplier: 2.1
+    conservative_custom_fabrication:
+      label: Conservative / custom fabrication
+      mode_multiplier: 1.55
+      confidence: medium-low
+      low_range_multiplier: 0.7
+      high_range_multiplier: 2.5
+

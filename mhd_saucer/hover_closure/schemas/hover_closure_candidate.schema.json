@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mhd:prototype-designer:hover-closure-candidate:1.0.0",
+  "title": "Hover Closure Candidate Package Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_format",
+    "schema_version",
+    "semantic_identity_sha256",
+    "bounded_outcome",
+    "search_domain",
+    "study",
+    "production_outcome",
+    "physical_build_state",
+    "physical_build_authorized",
+    "automatic_promotion_permitted"
+  ],
+  "properties": {
+    "package_format": {"const": "HOVER_CLOSURE_CANDIDATE_PACKAGE"},
+    "schema_version": {"const": "1.0.0"},
+    "semantic_identity_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "bounded_outcome": {
+      "enum": [
+        "no_hover_closure_within_bounded_prototype_search",
+        "bounded_prototype_threshold_support_found",
+        "bounded_prototype_search_incomplete"
+      ]
+    },
+    "search_domain": {
+      "type": "object",
+      "required": [
+        "search_domain_kind",
+        "diameter_min_m",
+        "diameter_max_m",
+        "principal_architecture_count",
+        "evaluated_principal_architecture_count",
+        "evaluation_cap",
+        "stage_a",
+        "stage_b",
+        "stage_c",
+        "stage_d",
+        "search_budget_status",
+        "evaluation_budget_ledger",
+        "parameter_bounds",
+        "evidence_assumptions",
+        "search_domain_sha256"
+      ],
+      "properties": {
+        "search_domain_kind": {"const": "finite_preset_endpoint_grid"},
+        "diameter_min_m": {"const": 0.3},
+        "diameter_max_m": {"const": 4.0},
+        "principal_architecture_count": {"type": "integer", "minimum": 1, "maximum": 720},
+        "evaluated_principal_architecture_count": {"type": "integer", "minimum": 0, "maximum": 720},
+        "evaluation_cap": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "stage_a": {"$ref": "#/$defs/stageRecord"},
+        "stage_b": {"$ref": "#/$defs/stageRecord"},
+        "stage_c": {"$ref": "#/$defs/stageRecord"},
+        "stage_d": {"$ref": "#/$defs/stageRecord"},
+        "search_budget_status": {"enum": ["complete", "SEARCH_BUDGET_INCOMPLETE"]},
+        "evaluation_budget_ledger": {"type": "object", "minProperties": 1},
+        "parameter_bounds": {"type": "object", "minProperties": 1},
+        "evidence_assumptions": {"type": "object", "minProperties": 4},
+        "search_domain_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "study": {
+      "type": "object",
+      "required": [
+        "model_version",
+        "schema_version",
+        "confirmatory_estimator",
+        "candidates",
+        "large_scale_candidates",
+        "scaling_references",
+        "retained_candidate_ids",
+        "evaluation_count",
+        "evaluation_cap",
+        "study_complete",
+        "bounded_outcome",
+        "outcome_codes",
+        "selected_outputs",
+        "large_scale_escalation",
+        "budget_ledger",
+        "source_provenance"
+      ],
+      "properties": {
+        "model_version": {"const": "1.0.0"},
+        "schema_version": {"const": "1.0.0"},
+        "confirmatory_estimator": {"$ref": "#/$defs/estimator"},
+        "candidates": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/principalCandidate"}
+        },
+        "large_scale_candidates": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/largeScaleCandidate"}
+        },
+        "scaling_references": {"type": "array"},
+        "retained_candidate_ids": {"type": "array", "uniqueItems": true},
+        "evaluation_count": {"type": "integer", "minimum": 0, "maximum": 100000},
+        "evaluation_cap": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "study_complete": {"type": "boolean"},
+        "bounded_outcome": {"type": "string"},
+        "outcome_codes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "selected_outputs": {
+          "type": "object",
+          "required": [
+            "selected_diagnostic_candidate",
+            "selected_hover_pressure_candidate",
+            "best_evidence_bounded_upper_limit_candidate",
+            "best_small_prototype_candidate",
+            "best_complete_system_hover_candidate_across_all_evaluated_scales",
+            "global_winner_declared"
+          ]
+        },
+        "large_scale_escalation": {
+          "type": "object",
+          "required": [
+            "required",
+            "outcome_code",
+            "trigger_reasons",
+            "search_lane",
+            "principal_ranking_eligible",
+            "best_large_scale_reference_candidate_id",
+            "best_complete_system_hover_candidate_id",
+            "scaling_assessment"
+          ]
+        },
+        "budget_ledger": {"type": "object", "minProperties": 1},
+        "source_provenance": {"type": "object", "minProperties": 8}
+      }
+    },
+    "production_outcome": {"const": "real_diagnostic_data_required"},
+    "physical_build_state": {"const": "locked_not_authorized"},
+    "physical_build_authorized": {"const": false},
+    "automatic_promotion_permitted": {"const": false}
+  },
+  "$defs": {
+    "stageRecord": {
+      "type": "object",
+      "required": ["status"]
+    },
+    "estimator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formula_id",
+        "formula",
+        "ordered_condition_ids",
+        "ordered_coefficients",
+        "coefficient_divisor",
+        "required_polarity_identity_fields",
+        "block_completeness_rule",
+        "randomization_profile_id",
+        "seed_custody_owner",
+        "seed_commitment_required",
+        "prototype_generates_execution_seed",
+        "prototype_generates_final_schedule",
+        "schedule_identity_owner",
+        "blinding_policy",
+        "decoding_policy",
+        "block_is_analysis_unit",
+        "secondary_decompositions",
+        "required_null"
+      ],
+      "properties": {
+        "formula_id": {"const": "four_state_bi_interaction_contrast_v1"},
+        "formula": {"type": "string"},
+        "ordered_condition_ids": {"type": "array", "minItems": 4, "maxItems": 4},
+        "ordered_coefficients": {"const": [1.0, -1.0, -1.0, 1.0]},
+        "coefficient_divisor": {"const": 4.0},
+        "required_polarity_identity_fields": {"type": "array", "minItems": 2},
+        "block_completeness_rule": {"type": "string"},
+        "randomization_profile_id": {"const": "dpm_secure_randomized_complete_bi_block_v1"},
+        "seed_custody_owner": {"const": "diagnostic_program_manager"},
+        "seed_commitment_required": {"const": true},
+        "prototype_generates_execution_seed": {"const": false},
+        "prototype_generates_final_schedule": {"const": false},
+        "schedule_identity_owner": {"const": "diagnostic_program_manager"},
+        "blinding_policy": {"type": "string"},
+        "decoding_policy": {"type": "string"},
+        "block_is_analysis_unit": {"const": true},
+        "secondary_decompositions": {"type": "array", "minItems": 3},
+        "required_null": {"const": "J parallel B null"}
+      }
+    },
+    "thresholdAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_tw",
+        "required_force_N",
+        "net_force_N",
+        "force_residual_N",
+        "force_tolerance_N",
+        "force_abs_tolerance_N",
+        "force_rel_tolerance",
+        "unrounded_tw",
+        "threshold_supported",
+        "positive_control_margin",
+        "threshold_only",
+        "within_tolerance",
+        "support_basis"
+      ],
+      "properties": {
+        "target_tw": {"type": "number", "minimum": 0},
+        "required_force_N": {"type": "number"},
+        "net_force_N": {"type": "number"},
+        "force_residual_N": {"type": "number"},
+        "force_tolerance_N": {"type": "number", "minimum": 0},
+        "force_abs_tolerance_N": {"type": "number", "minimum": 0},
+        "force_rel_tolerance": {"type": "number", "minimum": 0},
+        "unrounded_tw": {"type": "number"},
+        "threshold_supported": {"type": "boolean"},
+        "positive_control_margin": {"type": "boolean"},
+        "threshold_only": {"type": "boolean"},
+        "within_tolerance": {"type": "boolean"},
+        "support_basis": {"type": "string"}
+      }
+    },
+    "isolationInterval": {
+      "type": "object",
+      "required": [
+        "low_mass_kg",
+        "high_mass_kg",
+        "disposition",
+        "residual_interval_kg",
+        "derivative_interval",
+        "depth"
+      ]
+    },
+    "fixedPointRoot": {
+      "type": "object",
+      "required": [
+        "mass_kg",
+        "residual_kg",
+        "normalized_residual",
+        "algebraic_closure_verified",
+        "physical_capacity_constraints_passed",
+        "mass_feedback_stability",
+        "robust_interval_closure",
+        "flight_stability_not_evaluated",
+        "physically_valid",
+        "capacity_outcomes",
+        "selected_primary",
+        "originating_methods",
+        "originating_brackets_kg",
+        "dmass_dassumed_left",
+        "dmass_dassumed_right",
+        "solution"
+      ],
+      "properties": {
+        "mass_feedback_stability": {
+          "enum": [
+            "mass_feedback_contracting",
+            "mass_feedback_expanding",
+            "mass_feedback_marginal",
+            "mass_feedback_incomplete"
+          ]
+        },
+        "flight_stability_not_evaluated": {"const": true},
+        "algebraic_closure_verified": {"type": "boolean"},
+        "physical_capacity_constraints_passed": {"type": "boolean"},
+        "robust_interval_closure": {"type": "string"},
+        "solution": {"type": ["object", "null"]}
+      }
+    },
+    "rootSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scan_lower_mass_kg",
+        "scan_upper_mass_kg",
+        "scan_points",
+        "roots",
+        "isolation_intervals",
+        "root_isolation_status",
+        "coverage_complete",
+        "outcome_codes",
+        "primary_outcome",
+        "primary_root_mass_kg",
+        "evaluation_count"
+      ],
+      "properties": {
+        "scan_lower_mass_kg": {"type": "number", "minimum": 0},
+        "scan_upper_mass_kg": {"type": "number", "exclusiveMinimum": 0},
+        "scan_points": {"type": "integer", "minimum": 2},
+        "roots": {"type": "array", "items": {"$ref": "#/$defs/fixedPointRoot"}},
+        "isolation_intervals": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/isolationInterval"}},
+        "root_isolation_status": {"enum": ["complete", "incomplete", "nonfinite"]},
+        "coverage_complete": {"type": "boolean"},
+        "outcome_codes": {"type": "array", "minItems": 1},
+        "primary_outcome": {"type": "string"},
+        "primary_root_mass_kg": {"type": ["number", "null"]},
+        "evaluation_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "completeSolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumed_mass_kg",
+        "assembled_mass_kg",
+        "current_density_A_m2",
+        "current_A",
+        "bulk_voltage_V",
+        "bulk_resistance_ohm",
+        "force",
+        "power",
+        "mass",
+        "thermal",
+        "magnetic",
+        "terminal_current_closure",
+        "control",
+        "energy_source",
+        "momentum",
+        "tether",
+        "capacity",
+        "threshold"
+      ],
+      "properties": {
+        "assumed_mass_kg": {"type": "number", "minimum": 0},
+        "assembled_mass_kg": {"type": "number", "minimum": 0},
+        "current_density_A_m2": {"type": "number", "minimum": 0},
+        "current_A": {"type": "number", "minimum": 0},
+        "bulk_voltage_V": {"type": "number", "minimum": 0},
+        "bulk_resistance_ohm": {"type": "number", "minimum": 0},
+        "force": {
+          "type": "object",
+          "required": [
+            "ideal_pressure_Pa",
+            "oriented_pressure_Pa",
+            "net_pressure_Pa",
+            "net_external_force_N",
+            "required_force_N",
+            "weight_N",
+            "modeled_expected_f_bi_N",
+            "sigma_B2_delta_S_T2",
+            "internal_force_counted_N",
+            "magnetic_pressure_counted_as_lift_N"
+          ]
+        },
+        "power": {
+          "type": "object",
+          "required": [
+            "bulk_ohmic_W",
+            "terminal_W",
+            "plasma_sustain_W",
+            "magnet_peak_W",
+            "magnet_average_W",
+            "magnet_cryogenic_W",
+            "conversion_loss_W",
+            "conversion_loss_average_W",
+            "thermal_support_W",
+            "tether_loss_W",
+            "auxiliary_W",
+            "source_peak_W",
+            "source_average_W",
+            "source_energy_J"
+          ]
+        },
+        "mass": {"type": "object", "minProperties": 14},
+        "thermal": {
+          "type": "object",
+          "required": [
+            "waste_heat_W",
+            "duration_s",
+            "stored_heat_J",
+            "storage_capacity_J",
+            "thermal_margin_J",
+            "steady_rejection_capacity_W",
+            "steady_rejection_margin_W",
+            "steady_rejection_status"
+          ]
+        },
+        "magnetic": {"type": "object", "minProperties": 10},
+        "terminal_current_closure": {"type": "object", "minProperties": 9},
+        "control": {"type": "object", "minProperties": 5},
+        "energy_source": {"type": "object", "minProperties": 9},
+        "momentum": {"type": "object", "minProperties": 4},
+        "tether": {"type": "object", "minProperties": 5},
+        "capacity": {"type": "object", "required": ["physically_valid", "outcome_codes", "margins"]},
+        "threshold": {"$ref": "#/$defs/thresholdAssessment"}
+      }
+    },
+    "candidateCore": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "architecture_id",
+        "architecture_index",
+        "lane",
+        "search_lane",
+        "candidate_class",
+        "scale_key",
+        "plasma_key",
+        "magnetic_key",
+        "current_drive_key",
+        "power_key",
+        "closure_classification",
+        "evaluated_scenarios",
+        "risk_flags",
+        "unresolved_categorical_burdens",
+        "nominal_roots",
+        "scenario_root_summaries",
+        "threshold_assessments",
+        "threshold_support_by_target",
+        "robust_threshold_support_by_target",
+        "robust_assessment",
+        "search_audit",
+        "closure_verification",
+        "candidate_report",
+        "stage_d_analysis",
+        "reference_solution",
+        "reference_solution_role",
+        "roadmap",
+        "evidence_status",
+        "evidence_tier",
+        "source_candidate_state"
+      ],
+      "properties": {
+        "candidate_id": {"type": "string", "pattern": "^HC-[A-F0-9]{24}$"},
+        "architecture_id": {"type": "string", "minLength": 1},
+        "architecture_index": {"type": "integer", "minimum": 0},
+        "candidate_class": {"type": "string"},
+        "closure_classification": {"type": "string"},
+        "evaluated_scenarios": {"type": "array", "minItems": 1},
+        "risk_flags": {"type": "array"},
+        "unresolved_categorical_burdens": {"type": "array"},
+        "nominal_roots": {"$ref": "#/$defs/rootSet"},
+        "scenario_root_summaries": {"type": "object", "minProperties": 2},
+        "threshold_assessments": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/thresholdAssessment"}
+        },
+        "threshold_support_by_target": {"$ref": "#/$defs/thresholdMap"},
+        "robust_threshold_support_by_target": {"$ref": "#/$defs/thresholdMapNullable"},
+        "robust_assessment": {"type": "object", "minProperties": 8},
+        "search_audit": {
+          "type": "object",
+          "required": [
+            "stage_a_complete",
+            "stage_b_status",
+            "stage_c_status",
+            "stage_d_status",
+            "conservative_lower_tw",
+            "conservative_upper_tw",
+            "pruning_disposition",
+            "pruning_certificate",
+            "declared_scenario_ids",
+            "evaluated_scenario_ids",
+            "search_budget_complete"
+          ]
+        },
+        "closure_verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algebraic_closure_verified",
+            "physical_capacity_constraints_passed",
+            "mass_feedback_stability",
+            "robust_interval_closure",
+            "flight_stability_not_evaluated"
+          ],
+          "properties": {
+            "algebraic_closure_verified": {"type": "boolean"},
+            "physical_capacity_constraints_passed": {"type": "boolean"},
+            "mass_feedback_stability": {
+              "enum": [
+                "mass_feedback_contracting",
+                "mass_feedback_expanding",
+                "mass_feedback_marginal",
+                "mass_feedback_incomplete"
+              ]
+            },
+            "robust_interval_closure": {"type": "string"},
+            "flight_stability_not_evaluated": {"const": true}
+          }
+        },
+        "candidate_report": {
+          "type": "object",
+          "required": [
+            "report_role",
+            "operating_mode",
+            "optimistic_lower_bound_screen",
+            "active_area_m2",
+            "complete_system_mass_kg",
+            "required_hover_force_N",
+            "required_hover_pressure_Pa",
+            "diagnostic_fixture_force_mapping_N",
+            "hover_fixture_force_mapping_N",
+            "gross_lorentz_force_N",
+            "net_external_force_N",
+            "reference_operating_point_tw",
+            "upper_bound_is_not_operating_point",
+            "conservative_lower_tw",
+            "conservative_upper_tw",
+            "peak_power_W",
+            "average_power_W",
+            "accounting_scopes",
+            "electrical_envelope",
+            "current_closure_and_terminal_assumptions",
+            "magnet_audit",
+            "thermal_audit",
+            "evidence_status",
+            "diagnostic_to_hover_pressure_scale_factor",
+            "outcome_update_rules"
+          ]
+        },
+        "stage_d_analysis": {"type": "object"},
+        "reference_solution": {"$ref": "#/$defs/completeSolution"},
+        "reference_solution_role": {"type": "string"},
+        "roadmap": {"type": "object", "minProperties": 10},
+        "evidence_status": {"type": "string"},
+        "evidence_tier": {"type": "string"},
+        "source_candidate_state": {"type": "string"}
+      }
+    },
+    "principalCandidate": {
+      "allOf": [
+        {"$ref": "#/$defs/candidateCore"},
+        {
+          "properties": {
+            "lane": {"const": "principal"},
+            "search_lane": {"const": "principal"}
+          }
+        }
+      ]
+    },
+    "largeScaleCandidate": {
+      "allOf": [
+        {"$ref": "#/$defs/candidateCore"},
+        {
+          "properties": {
+            "lane": {"const": "large_scale_reference"},
+            "search_lane": {"const": "large_scale_reference"}
+          }
+        }
+      ]
+    },
+    "thresholdMap": {
+      "type": "object",
+      "required": ["supports_tw_1_00", "supports_tw_1_20", "supports_tw_1_50"],
+      "properties": {
+        "supports_tw_1_00": {"type": "boolean"},
+        "supports_tw_1_20": {"type": "boolean"},
+        "supports_tw_1_50": {"type": "boolean"}
+      }
+    },
+    "thresholdMapNullable": {
+      "type": "object",
+      "required": ["supports_tw_1_00", "supports_tw_1_20", "supports_tw_1_50"],
+      "properties": {
+        "supports_tw_1_00": {"type": ["boolean", "null"]},
+        "supports_tw_1_20": {"type": ["boolean", "null"]},
+        "supports_tw_1_50": {"type": ["boolean", "null"]}
+      }
+    }
+  }
+}

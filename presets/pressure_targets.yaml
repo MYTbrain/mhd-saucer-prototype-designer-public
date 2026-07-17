@@ -1,0 +1,16 @@
+pressure_targets:
+  weak_10pa:
+    label: "10 Pa weak measurable pressure"
+    pressure_Pa: 10
+  strong_lab_100pa:
+    label: "100 Pa strong lab-scale pressure"
+    pressure_Pa: 100
+  reference_125pa:
+    label: "125 Pa: 10 m / 1000 kg hover reference"
+    pressure_Pa: 125
+  heavy_reference_1250pa:
+    label: "1250 Pa: 10 m / 10 ton hover reference"
+    pressure_Pa: 1250
+  aggressive_5000pa:
+    label: "5000 Pa aggressive pressure-density target"
+    pressure_Pa: 5000

@@ -1,0 +1,31 @@
+power_architectures:
+  tethered_external:
+    label: "Tethered external power"
+    onboard_energy_required: false
+    include_tether_losses: true
+    tether_supported_fraction: 0.5
+    tether_length_m: 3.0
+    tether_resistance_ohm_per_m: 0.001
+    tether_linear_mass_kg_m: 0.05
+  onboard_battery:
+    label: "Onboard battery"
+    onboard_energy_required: true
+    specific_energy_Wh_kg: 200
+    specific_power_W_kg: 1500
+    power_electronics_specific_power_W_kg: 3000
+  onboard_pulse:
+    label: "Onboard pulse capacitor"
+    onboard_energy_required: true
+    specific_energy_Wh_kg: 10
+    specific_power_W_kg: 10000
+    power_electronics_specific_power_W_kg: 5000
+  hybrid_tether_capacitor:
+    label: "Tethered with onboard capacitor buffer"
+    onboard_energy_required: false
+    include_tether_losses: true
+    buffer_mass_kg: 1.0
+  ideal_external:
+    label: "Ideal external power, physics sweep only"
+    onboard_energy_required: false
+    include_tether_losses: false
+    idealized: true

@@ -1,0 +1,82 @@
+{
+  "accepted_package_path": "MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826__sha256_b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c.zip",
+  "accepted_state_changed": false,
+  "accepted_zip_sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c",
+  "accepted_zip_size_bytes": 336180,
+  "canonical_payload_sha256": "fc2e2bea80a868269986402f6563488c9392e1d509997607de20c446ab4ec194",
+  "comparison_classification": "scientific_state_unchanged_with_evidence_or_corpus_changes",
+  "confirmatory_boundary": {
+    "pressure_Pa": null,
+    "status": "unresolved"
+  },
+  "decision_policy_version": "3.0.0",
+  "export_channel": "candidate_export",
+  "golden_case_result": {
+    "case_count": 19,
+    "identity_check_count": 190,
+    "mapped_case_count": 19,
+    "passed": true,
+    "shared_field_mismatch_count": 0,
+    "unique_case_count": 19
+  },
+  "golden_cases_sha256": "af4745b60dcfa025a9833e3b016795b06016fb300519f60339e4dc7fddc142f8",
+  "model_version": "3.0.0",
+  "package_id": "MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826",
+  "package_version": "1.0.1",
+  "physical_build_authorized": false,
+  "physical_build_state": "locked_not_authorized",
+  "pilot_inventory": {
+    "data_tables": 8,
+    "human_institutional_inputs": 5,
+    "mandatory_controls": 10,
+    "measurement_groups": 8
+  },
+  "previous_accepted_package": {
+    "path": "MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1__sha256_0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28.zip",
+    "sha256": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28"
+  },
+  "production_outcome": "real_diagnostic_data_required",
+  "promotion_history_path": "promotion_history/2026-07-11T023029.307785_0000__sha256_b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c.json",
+  "promotion_note": "Accept validated candidate b9b18351: scientific state, canonical core, golden cases, pilot contract, and integration mappings unchanged; evidence/package-health payloads refreshed.",
+  "promotion_timestamp": "2026-07-11T02:30:29.307785+00:00",
+  "promotion_tool_version": "1.1.0",
+  "provisional_checkout": {
+    "area_m2": [
+      0.05,
+      0.1
+    ],
+    "force_N": [
+      1.0,
+      2.0
+    ],
+    "pressure_Pa": 20.0
+  },
+  "registry_version": "1.0.0",
+  "restricted_document_count": 0,
+  "rollback_package": {
+    "path": "MHD_TO_PROTOTYPE_INTEGRATION_V1_0_1__sha256_0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28.zip",
+    "sha256": "0782ee6fb358b9514780a36ce4340a64e7311e46bdcf8b961a6571af3e3b9b28"
+  },
+  "schema_version": "3.0.0",
+  "scientific_state_sha256": "2a3b1403d35332d63ce1b106b0201968387ec078664e14303f1cf4ab1e906b6e",
+  "source_candidate": {
+    "path": "C:\\Users\\jarod\\Documents\\MHD\\exports\\candidate\\MHD_TO_PROTOTYPE_INTEGRATION_candidate_20260711_014826.zip",
+    "sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c"
+  },
+  "source_pdf_count": 0,
+  "stage0_validation_summary": {
+    "archive_file_count": 125,
+    "canonical_boundary_rows": 240,
+    "checksum_row_count": 124,
+    "lineage_rows": 56,
+    "manifest_payload_count": 123,
+    "required_python_files": 15,
+    "restricted_document_count": 0,
+    "source_pdf_count": 0,
+    "status": "passed",
+    "verifier_exit_code": 0,
+    "verifier_stdout": "checksum_verification=pass",
+    "zip_sha256": "b9b18351d8612ab154523a3781ea37c77c9fea64632d28f9cae6dcb42fc3fa1c",
+    "zip_size_bytes": 336180
+  }
+}

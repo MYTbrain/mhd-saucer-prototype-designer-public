@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mhd:prototype-designer:dpm-v0.1.0-adapter-envelope:1.0.0",
+  "title": "Prototype to DPM v0.1.0 Handoff-Draft Adapter Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "authority",
+    "authoritative",
+    "physical_build_state",
+    "rich_parent_request_id",
+    "rich_parent_identity_sha256",
+    "payload_member",
+    "payload_sha256",
+    "diagnostic_target_role"
+  ],
+  "properties": {
+    "profile": {"const": "dpm_v0_1_0_handoff_draft"},
+    "authority": {"const": "prototype_measurement_request_handoff_draft"},
+    "authoritative": {"const": false},
+    "physical_build_state": {"const": "locked_not_authorized"},
+    "rich_parent_request_id": {"type": "string", "pattern": "^DMR-[A-F0-9]{24}$"},
+    "rich_parent_identity_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "payload_member": {"const": "request/dpm_v0_1_0_handoff_draft.json"},
+    "payload_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "diagnostic_target_role": {"const": "20_pa_2_n_0p10_m2_diagnostic_only"}
+  }
+}

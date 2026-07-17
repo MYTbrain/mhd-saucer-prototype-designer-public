@@ -1,0 +1,37 @@
+magnetic_systems:
+  ndfeb_halbach:
+    label: "NdFeB Halbach/yoke"
+    B_T: [0.2, 0.8, 1.2]
+    field_mass_coefficient_kg_per_T_m2: 60
+    continuous_power_W: 0
+    duty_cycle_limit: 1.0
+    risk_flags: ["field limited", "temperature derating"]
+  resistive_coil:
+    label: "Resistive electromagnet"
+    B_T: [0.1, 0.5, 2.0]
+    field_mass_coefficient_kg_per_T_m2: 100
+    coil_power_coefficient_W_per_T2_m2: 50000
+    duty_cycle_limit: 1.0
+    risk_flags: ["coil heating", "large current"]
+  pulsed_copper_coil:
+    label: "Pulsed copper coil"
+    B_T: [0.5, 2.0, 8.0]
+    field_mass_coefficient_kg_per_T_m2: 70
+    coil_power_coefficient_W_per_T2_m2: 200000
+    duty_cycle_limit: 0.05
+    risk_flags: ["pulsed only", "coil stress", "switching burden"]
+  hts_superconducting:
+    label: "HTS superconducting field system"
+    B_T: [1.0, 5.0, 20.0]
+    field_mass_coefficient_kg_per_T_m2: 180
+    cryogenic_power_coefficient_W_per_T_m2: 500
+    duty_cycle_limit: 1.0
+    support_systems: ["cryostat", "cryocooler", "magnetic stress structure"]
+    risk_flags: ["cryogenic support required", "magnetic pressure stress", "quench protection"]
+  ideal_field:
+    label: "Ideal magnetic field"
+    B_T: [0.1, 1.0, 10.0]
+    field_mass_coefficient_kg_per_T_m2: 0
+    continuous_power_W: 0
+    idealized: true
+    risk_flags: ["idealized preset used"]

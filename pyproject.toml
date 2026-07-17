@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mhd-saucer-prototype-designer"
+version = "0.2.0"
+description = "Prototype-first MHD saucer design and scaling calculator for 0.3-4 m test articles."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pyyaml>=6.0",
+  "streamlit>=1.30",
+  "plotly>=5.18",
+  "jsonschema>=4.21",
+  "rfc8785>=0.1.4",
+]
+
+[project.scripts]
+mhd-saucer = "mhd_saucer.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "mypy>=1.10",
+  "pytest>=7.4",
+  "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+follow_imports = "skip"
+files = [
+  "mhd_saucer/hover_closure",
+  "mhd_saucer/cli.py",
+  "app/hover_closure_views.py",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app/streamlit_app.py" = ["E402"]
+"scripts/promote_authoritative_package.py" = ["E402"]
+
+[tool.setuptools.packages.find]
+include = ["mhd_saucer*"]
+
+[tool.setuptools.package-data]
+mhd_saucer = [
+  "data/authoritative/*.json",
+  "data/authoritative/*.zip",
+  "hover_closure/schemas/*.json",
+]
