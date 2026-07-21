@@ -21,17 +21,31 @@ def recipe_candidate() -> dict:
         "active_area_fraction": 0.6,
         "active_area_m2": 0.47,
         "dry_mass_kg": 10.0,
+        "instrumentation_mass_kg": 0.5,
+        "plasma_system_mass_kg": 0.7,
+        "current_drive_mass_kg": 0.8,
+        "margin_fraction": 0.15,
+        "power_buffer_mass_kg": 1.0,
         "mass_scaling_mode": "Area-scaled dry mass",
         "test_goal": "pressure_density_demo",
         "calculation_mode": "Solve required current/power for target pressure",
         "plasma_method": "potassium_seeded_hot_air",
         "magnetic_system": "ndfeb_halbach",
         "current_drive": "direct_electrodes",
-        "power_architecture": "tethered_external",
+        "power_architecture": "hybrid_tether_capacitor",
+        "solver_power_architecture": "tethered_external",
         "B_T": 0.8,
         "sigma_S_m": 40.0,
         "delta_m": 0.1,
         "eta": 0.3,
+        "current_path_m": 0.02,
+        "duration_s": 5.0,
+        "specific_energy_Wh_kg": 200.0,
+        "specific_power_W_kg": 10_000.0,
+        "power_electronics_specific_power_W_kg": 3_000.0,
+        "max_current_density_A_m2": 5.0e6,
+        "max_voltage_V": 1.0e5,
+        "force_noise_N": 0.001,
         "pressure_Pa": 100.0,
         "current_density_A_m2": 4166.0,
         "voltage_V": 2.1,
@@ -89,6 +103,13 @@ def test_selected_candidate_recipe_contains_required_fields_and_readable_labels(
     assert recipe["untethered_hover_margin_kg"] == -12.0
     assert recipe["tethered_hover_capable"] is False
     assert recipe["untethered_hover_capable"] is False
+    assert recipe["power_buffer_mass_kg"] == 1.0
+    assert recipe["specific_energy_Wh_kg"] == 200.0
+    assert recipe["specific_power_W_kg"] == 10_000.0
+    assert recipe["power_electronics_specific_power_W_kg"] == 3_000.0
+    assert recipe["max_current_density_A_m2"] == 5.0e6
+    assert recipe["max_voltage_V"] == 1.0e5
+    assert recipe["force_noise_N"] == 0.001
     assert ("Tethered hover margin", "10 kg short") in display_items
     assert not any(label.startswith("Legacy tethered") for label, _ in display_items)
     assert all("_" not in RECIPE_FIELD_LABELS[field] for field in RECIPE_FIELDS)
@@ -105,3 +126,17 @@ def test_recipe_export_payload_is_strict_json_serializable():
     assert payload["design_id"] == "P0042"
     assert payload["voltage_V"] is None
     assert payload["current_A"] is None
+
+
+def test_hybrid_recipe_round_trip_retains_material_solver_inputs():
+    payload = json.loads(candidate_recipe_json(recipe_candidate()))
+
+    assert payload["power_architecture"] == "hybrid_tether_capacitor"
+    assert payload["solver_power_architecture"] == "tethered_external"
+    assert payload["power_buffer_mass_kg"] == 1.0
+    assert payload["duration_s"] == 5.0
+    assert payload["specific_energy_Wh_kg"] == 200.0
+    assert payload["specific_power_W_kg"] == 10_000.0
+    assert payload["max_current_density_A_m2"] == 5.0e6
+    assert payload["max_voltage_V"] == 1.0e5
+    assert payload["force_noise_N"] == 0.001

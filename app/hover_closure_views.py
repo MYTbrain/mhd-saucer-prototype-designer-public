@@ -136,7 +136,14 @@ def exports_match_current_selection(
 def render_run_and_export_panel(workflow_signature: object) -> None:
     st.markdown("### Complete-system hover closure")
     st.caption(
-        "Runs the deterministic 0.3-4.0 m complete-system planner. The 20 Pa / 1-2 N boundary remains diagnostic-only."
+        "Runs a fresh deterministic 0.3-4.0 m fixed-preset sweep using the "
+        "planner's declared StudyConfig. Live sidebar selections do not set this "
+        "study's physics. The 20 Pa / 1-2 N boundary remains diagnostic-only."
+    )
+    st.info(
+        "This creates a new StudyResult from the current source tree. The sealed "
+        "historical Hover Closure continuation artifacts are not bundled and are "
+        "not reconstructed from documentation."
     )
     controls = st.columns([1.0, 2.0])
     run_clicked = controls[0].button(
@@ -194,7 +201,9 @@ def render_run_and_export_panel(workflow_signature: object) -> None:
         )
     if stale:
         st.warning(
-            "The live workflow changed after this StudyResult was created. Results remain visible, but deterministic exports are disabled until the study is rerun."
+            "The live comparison workflow changed after this fixed-sweep StudyResult "
+            "was created. The study physics are unchanged, but exports are disabled "
+            "conservatively until the comparison context is refreshed."
         )
         st.session_state.pop(EXPORTS_KEY, None)
     prepare = st.button(

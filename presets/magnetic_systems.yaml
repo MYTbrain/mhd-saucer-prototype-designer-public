@@ -5,21 +5,21 @@ magnetic_systems:
     field_mass_coefficient_kg_per_T_m2: 60
     continuous_power_W: 0
     duty_cycle_limit: 1.0
-    risk_flags: ["field limited", "temperature derating"]
+    risk_flags: ["field limited", "temperature derating", "1.2 T package closes only a small bore volume", "area-scaled field mass is unvalidated"]
   resistive_coil:
     label: "Resistive electromagnet"
     B_T: [0.1, 0.5, 2.0]
     field_mass_coefficient_kg_per_T_m2: 100
     coil_power_coefficient_W_per_T2_m2: 50000
     duty_cycle_limit: 1.0
-    risk_flags: ["coil heating", "large current"]
+    risk_flags: ["coil heating", "large current", "portable target-band package not demonstrated"]
   pulsed_copper_coil:
     label: "Pulsed copper coil"
     B_T: [0.5, 2.0, 8.0]
     field_mass_coefficient_kg_per_T_m2: 70
     coil_power_coefficient_W_per_T2_m2: 200000
     duty_cycle_limit: 0.05
-    risk_flags: ["pulsed only", "coil stress", "switching burden"]
+    risk_flags: ["pulsed only", "coil stress", "switching burden", "facility peak fields do not transfer to prototype duty"]
   hts_superconducting:
     label: "HTS superconducting field system"
     B_T: [1.0, 5.0, 20.0]
@@ -27,7 +27,7 @@ magnetic_systems:
     cryogenic_power_coefficient_W_per_T_m2: 500
     duty_cycle_limit: 1.0
     support_systems: ["cryostat", "cryocooler", "magnetic stress structure"]
-    risk_flags: ["cryogenic support required", "magnetic pressure stress", "quench protection"]
+    risk_flags: ["cryogenic support required", "magnetic pressure stress", "quench protection", "5-20 T portable package not joined in reviewed evidence"]
   ideal_field:
     label: "Ideal magnetic field"
     B_T: [0.1, 1.0, 10.0]

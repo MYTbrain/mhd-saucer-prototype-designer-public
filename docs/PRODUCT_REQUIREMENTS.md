@@ -59,6 +59,25 @@ What combination of prototype diameter, plasma/conductivity method, magnetic-fie
 | Feasibility flags | yes |
 | Main bottleneck | yes |
 | Scaling projection | yes |
+| Research source timeline by ingredient | yes |
+| Project-impact-weighted decade coverage | yes |
+| Reviewed frontier vs research-history technology status | yes |
+| Exact research gaps and stop conditions | yes |
+| Research context sidecar for a candidate | yes |
+| Source-to-model parameter audit with operating-state compatibility | yes |
+| Preset default versus like-quantity evidence comparison | yes |
+| Cell/module/pack and peak/duty boundary preservation | yes |
+
+Research surfaces are context only. They must not change solver inputs,
+authoritative candidate state, accepted-package identity, or build authorization
+without the separate package-validation and promotion workflow.
+
+Research translation must remain sensitivity-only unless one technology state
+closes gas/species, chemistry, pressure, temperature, humidity, timing, duty,
+geometry, E/J/B/conductivity overlap, complete current return, wall power,
+installed mass, thermal rejection, failure limits, uncertainty, and whole-device
+force/momentum controls. A numerical value falling inside one component range is
+not sufficient for system or force credit.
 
 ## Operating principle
 

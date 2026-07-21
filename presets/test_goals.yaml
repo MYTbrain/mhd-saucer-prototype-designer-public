@@ -1,4 +1,9 @@
 test_goals:
+  accepted_checkout:
+    label: "Accepted provisional diagnostic checkout (20 Pa)"
+    target_pressure_Pa: 20
+    hover_required: false
+    authority_note: "Accepted 1-2 N target over 0.05-0.10 m2; real diagnostic data required"
   force_demo:
     label: "Measurable B-reversible force demo"
     target_pressure_Pa: 10

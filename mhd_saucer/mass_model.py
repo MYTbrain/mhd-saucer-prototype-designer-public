@@ -10,6 +10,7 @@ class MassBreakdown:
     thermal_mass_kg: float
     instrumentation_mass_kg: float
     tether_supported_mass_kg: float
+    power_buffer_mass_kg: float
     onboard_power_mass_kg: float
     margin_mass_kg: float
 
@@ -23,6 +24,7 @@ class MassBreakdown:
             + self.thermal_mass_kg
             + self.instrumentation_mass_kg
             + self.tether_supported_mass_kg
+            + self.power_buffer_mass_kg
             + self.margin_mass_kg
         )
 

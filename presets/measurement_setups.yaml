@@ -3,15 +3,19 @@ measurement_setups:
     label: "Precision load cell"
     force_noise_N: 0.001
     emi_penalty_factor: 5
+    risk_flags: ["instrument resolution is not installed uncertainty", "thermal drift and wiring-force covariance missing"]
   pendulum_balance:
     label: "Pendulum thrust balance"
     force_noise_N: 0.01
     emi_penalty_factor: 2
+    risk_flags: ["thermal drift term missing", "scalar EMI factor is not a covariance model"]
   rugged_scale:
     label: "Rugged scale / platform"
     force_noise_N: 0.1
     emi_penalty_factor: 3
+    risk_flags: ["no rugged-scale-specific validation", "scalar EMI factor is not a covariance model"]
   coarse_hover_observation:
     label: "Coarse hover / visual lift observation"
     force_noise_N: 1.0
     emi_penalty_factor: 1
+    risk_flags: ["visual observation cannot establish B-reversible force"]

@@ -30,6 +30,76 @@ If package, scientific-state, or golden-case validation fails, authoritative ran
 
 See [docs/AUTHORITATIVE_INTEGRATION_V1_0_1.md](docs/AUTHORITATIVE_INTEGRATION_V1_0_1.md) for the Stage 0-5 status, ranking semantics, UI interpretation, pilot contract, and limitations.
 
+## Research frontier and Atlas
+
+Version 0.3 adds a separately validated research-context plane. It bundles the
+complete recovered source timeline, ingredient Atlas, exact-gap register,
+research-opportunity portfolio, legacy crosswalk, and the conditional Art's
+Parts boundary-interface test ledger. The research snapshot is local and
+hash-manifested; the deployed app does not read a mutable evidence repository.
+
+The full **Research Atlas** page provides:
+
+- 1,592 identity-resolved timeline resources across I01-I12 plus an
+  unmapped/cross-cutting lane;
+- 2,357 resource-to-ingredient links, including 560 sources linked to more than
+  one ingredient; linked-lane counts are explicitly labeled non-additive;
+- 1,142 dated and 450 undated resources from 1902-2026;
+- 572 preserved crawl-ledger relationships covering 482 distinct scientific
+  resources after alias, duplicate, withdrawal, and pseudo-record resolution;
+- 126 reviewed-frontier technologies inside a 404-record research history;
+- 205 exact gaps, including 187 requiring further evidence or measurement;
+- a native interactive timeline, impact-weighted decade matrix, ingredient
+  workbench, research-priority portfolio, boundary-skin hypothesis ledger, and
+  complete source-audit downloads.
+
+`Project impact` is a transparent program-decision score, not a journal impact
+factor or citation count. The corpus contains no journal-impact-factor field.
+
+Research context also appears beside candidate recipes, accepted pilot gaps,
+and the Scientific Status view. These annotations are exported as a sidecar and
+never enter the flat recipe schema or solver. The accepted-package registry
+remains the sole scientific runtime authority, EAD remains the credited force
+baseline, and credited MHD force remains 0 N pending reversible whole-device
+force and neutral-momentum closure.
+
+See [docs/RESEARCH_FRONTIER_INTEGRATION.md](docs/RESEARCH_FRONTIER_INTEGRATION.md)
+for data custody, validation, scoring, and update rules, and
+[docs/RELEASE_NOTES_V0_3_0.md](docs/RELEASE_NOTES_V0_3_0.md) for the complete
+product-change summary.
+
+## Research-to-model accuracy audit
+
+Version 0.4 traces source quantities into the actual exploratory inference
+chain. The Research Atlas now includes a **Model Translation** view, and each
+selected recipe carries a downloadable parameter audit with the reported
+range, unit, operating state, duty, package boundary, failure limit, source
+lineage, and missing fields.
+
+The audit distinguishes target-relevant component bounds, component-only
+values, model-only values, cross-regime tests, non-transferable headlines, and
+quantities for which no comparable bound exists. It never splices separate
+technology IDs into a synthetic central case. In particular, it exposes that:
+
+- the 40 S/m potassium-hot-air nominal is above the reviewed 4.33-6.06 S/m
+  equilibrium model and the separate 10 S/m AVCO state;
+- the segmented-electrode 5,000,000 A/m2 numerical cap is above the closest
+  reviewed 7,000 A/m2 hot seeded measurement;
+- a 200 Wh/kg battery assumption is above the reviewed 149 Wh/kg complete-pack
+  model even though it is below the separate 270 Wh/kg cell headline;
+- field amplitude, useful field volume, field-system mass, duty, and cooling
+  cannot be interchanged across magnet records;
+- instrument resolution is not installed force uncertainty.
+
+The release also fixes cross-method sampling contamination, fair method-budget
+allocation, selected-objective propagation in the small optimizer, test-goal
+workflow application, and the omitted onboard buffer mass in hybrid tethered
+cases. Timeline filtering now defaults to every linked ingredient, with a
+primary-assignment-only comparison mode, and recipe exports retain the material
+power, current, measurement, tether, mass, and limit inputs used by the selected
+candidate. See [docs/RESEARCH_TRANSLATION_AUDIT.md](docs/RESEARCH_TRANSLATION_AUDIT.md)
+and [docs/RELEASE_NOTES_V0_4_0.md](docs/RELEASE_NOTES_V0_4_0.md).
+
 ## Diameter exploration
 
 The default workflow remains the 0.3-4 m prototype/test-article range. The sidebar `Diameter exploration range` selector can explicitly add a 10 m scaling reference or extend exploratory solver sweeps to 20 m or 100 m. The milestone candidate grids are:

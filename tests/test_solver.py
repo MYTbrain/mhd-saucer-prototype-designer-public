@@ -24,3 +24,27 @@ def test_untethered_has_power_mass():
     )
     sol = solve_prototype(cfg)
     assert sol.onboard_power_mass_kg > 0
+
+
+def test_tethered_hybrid_buffer_mass_is_carried_onboard():
+    without_buffer = solve_prototype(
+        PrototypeConfig(
+            diameter_m=0.3,
+            target_pressure_Pa=20.0,
+            power_architecture="tethered_external",
+            power_buffer_mass_kg=0.0,
+        )
+    )
+    with_buffer = solve_prototype(
+        PrototypeConfig(
+            diameter_m=0.3,
+            target_pressure_Pa=20.0,
+            power_architecture="tethered_external",
+            power_buffer_mass_kg=1.0,
+        )
+    )
+
+    assert with_buffer.mass_breakdown.power_buffer_mass_kg == 1.0
+    assert with_buffer.tethered_onboard_mass_kg > (
+        without_buffer.tethered_onboard_mass_kg + 1.0
+    )

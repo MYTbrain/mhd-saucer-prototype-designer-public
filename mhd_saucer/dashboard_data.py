@@ -11,6 +11,7 @@ from .cost_model import estimate_candidate_cost
 from .geometry import active_area
 from .mhd_force import mhd_pressure
 from .objectives import metric_is_lower_better
+from .presets import load_all_presets
 from .scale_domain import classify_scale, diameter_grid_for_max, scale_warning_flags
 from .solver import PrototypeConfig, PrototypeSolution, solve_prototype
 
@@ -528,6 +529,7 @@ def solution_dashboard_row(
         "active_area_fraction": solution.config.active_area_fraction,
         "active_area_m2": solution.active_area_m2,
         "dry_mass_kg": solution.config.dry_mass_kg,
+        "margin_fraction": solution.config.margin_fraction,
         "instrumentation_mass_kg": solution.config.instrumentation_mass_kg,
         "plasma_system_mass_kg": solution.config.plasma_system_mass_kg,
         "current_drive_mass_kg": solution.config.current_drive_mass_kg,
@@ -535,17 +537,45 @@ def solution_dashboard_row(
         "thermal_mass_kg": solution.thermal_mass_kg,
         "onboard_power_mass_kg": solution.onboard_power_mass_kg,
         "tether_supported_mass_kg": solution.mass_breakdown.tether_supported_mass_kg,
+        "power_buffer_mass_kg": solution.mass_breakdown.power_buffer_mass_kg,
         "margin_mass_kg": solution.mass_breakdown.margin_mass_kg,
         "tethered_onboard_mass_kg": solution.tethered_onboard_mass_kg,
         "untethered_gross_mass_kg": solution.untethered_gross_mass_kg,
         "duration_s": solution.config.duration_s,
+        "solver_power_architecture": solution.config.power_architecture,
         "current_path_m": solution.config.current_path_m,
+        "specific_energy_Wh_kg": solution.config.specific_energy_Wh_kg,
+        "specific_power_W_kg": solution.config.specific_power_W_kg,
+        "power_electronics_specific_power_W_kg": (
+            solution.config.power_electronics_specific_power_W_kg
+        ),
+        "max_current_density_A_m2": solution.config.max_current_density_A_m2,
+        "max_voltage_V": solution.config.max_voltage_V,
+        "force_noise_N": solution.config.force_noise_N,
+        "emi_penalty_factor": solution.config.emi_penalty_factor,
         "tether_length_m": solution.config.tether_length_m,
+        "tether_resistance_ohm_per_m": solution.config.tether_resistance_ohm_per_m,
+        "tether_linear_mass_kg_m": solution.config.tether_linear_mass_kg_m,
+        "tether_supported_fraction": solution.config.tether_supported_fraction,
         "idealized_used": solution.config.idealized_used,
         "B_T": solution.config.B_T,
         "sigma_S_m": solution.config.sigma_S_m,
         "delta_m": solution.config.interaction_thickness_m,
         "eta": solution.config.coupling_efficiency,
+        "theta_rad": solution.config.theta_rad,
+        "field_mass_coefficient_kg_per_T_m2": (
+            solution.config.field_mass_coefficient_kg_per_T_m2
+        ),
+        "coil_power_coefficient_W_per_T2_m2": (
+            solution.config.coil_power_coefficient_W_per_T2_m2
+        ),
+        "field_volume_factor_m": solution.config.field_volume_factor_m,
+        "solve_hover_pressure": solution.config.solve_hover_pressure,
+        "max_current_A": solution.config.max_current_A,
+        "max_ohmic_power_W": solution.config.max_ohmic_power_W,
+        "max_total_power_W": solution.config.max_total_power_W,
+        "max_onboard_gross_mass_kg": solution.config.max_onboard_gross_mass_kg,
+        "max_magnetic_pressure_Pa": solution.config.max_magnetic_pressure_Pa,
         "target_pressure_Pa": solution.config.target_pressure_Pa,
         "pressure_Pa": solution.pressure_Pa,
         "thrust_N": solution.thrust_N,
@@ -559,6 +589,10 @@ def solution_dashboard_row(
         "ohmic_power_kW": ohmic_power / 1000.0
         if math.isfinite(ohmic_power)
         else float("nan"),
+        "coil_power_W": solution.coil_power_W,
+        "tether_power_loss_W": solution.tether_power_loss_W,
+        "magnetic_pressure_Pa": solution.magnetic_pressure_Pa,
+        "magnetic_energy_J": solution.magnetic_energy_J,
         "lift_kg_per_kW": solution.hover.lift_mass_equivalent_kg
         / (total_power / 1000.0)
         if total_power > 0
@@ -601,6 +635,7 @@ def solve_row(config: PrototypeConfig, **extra: float | str | bool) -> dict:
             "active_area_fraction": config.active_area_fraction,
             "active_area_m2": float("nan"),
             "dry_mass_kg": config.dry_mass_kg,
+            "margin_fraction": config.margin_fraction,
             "instrumentation_mass_kg": config.instrumentation_mass_kg,
             "plasma_system_mass_kg": config.plasma_system_mass_kg,
             "current_drive_mass_kg": config.current_drive_mass_kg,
@@ -608,17 +643,45 @@ def solve_row(config: PrototypeConfig, **extra: float | str | bool) -> dict:
             "thermal_mass_kg": float("nan"),
             "onboard_power_mass_kg": float("nan"),
             "tether_supported_mass_kg": float("nan"),
+            "power_buffer_mass_kg": config.power_buffer_mass_kg,
             "margin_mass_kg": float("nan"),
             "tethered_onboard_mass_kg": float("nan"),
             "untethered_gross_mass_kg": float("nan"),
             "duration_s": config.duration_s,
+            "solver_power_architecture": config.power_architecture,
             "current_path_m": config.current_path_m,
+            "specific_energy_Wh_kg": config.specific_energy_Wh_kg,
+            "specific_power_W_kg": config.specific_power_W_kg,
+            "power_electronics_specific_power_W_kg": (
+                config.power_electronics_specific_power_W_kg
+            ),
+            "max_current_density_A_m2": config.max_current_density_A_m2,
+            "max_voltage_V": config.max_voltage_V,
+            "force_noise_N": config.force_noise_N,
+            "emi_penalty_factor": config.emi_penalty_factor,
             "tether_length_m": config.tether_length_m,
+            "tether_resistance_ohm_per_m": config.tether_resistance_ohm_per_m,
+            "tether_linear_mass_kg_m": config.tether_linear_mass_kg_m,
+            "tether_supported_fraction": config.tether_supported_fraction,
             "idealized_used": config.idealized_used,
             "B_T": config.B_T,
             "sigma_S_m": config.sigma_S_m,
             "delta_m": config.interaction_thickness_m,
             "eta": config.coupling_efficiency,
+            "theta_rad": config.theta_rad,
+            "field_mass_coefficient_kg_per_T_m2": (
+                config.field_mass_coefficient_kg_per_T_m2
+            ),
+            "coil_power_coefficient_W_per_T2_m2": (
+                config.coil_power_coefficient_W_per_T2_m2
+            ),
+            "field_volume_factor_m": config.field_volume_factor_m,
+            "solve_hover_pressure": config.solve_hover_pressure,
+            "max_current_A": config.max_current_A,
+            "max_ohmic_power_W": config.max_ohmic_power_W,
+            "max_total_power_W": config.max_total_power_W,
+            "max_onboard_gross_mass_kg": config.max_onboard_gross_mass_kg,
+            "max_magnetic_pressure_Pa": config.max_magnetic_pressure_Pa,
             "target_pressure_Pa": config.target_pressure_Pa,
             "pressure_Pa": config.target_pressure_Pa
             if config.target_pressure_Pa is not None
@@ -630,6 +693,10 @@ def solve_row(config: PrototypeConfig, **extra: float | str | bool) -> dict:
             "total_power_kW": float("nan"),
             "ohmic_power_W": float("nan"),
             "ohmic_power_kW": float("nan"),
+            "coil_power_W": float("nan"),
+            "tether_power_loss_W": float("nan"),
+            "magnetic_pressure_Pa": float("nan"),
+            "magnetic_energy_J": float("nan"),
             "lift_kg_per_kW": float("nan"),
             "tethered_hover_gap_kg": float("nan"),
             "untethered_hover_gap_kg": float("nan"),
@@ -1025,6 +1092,63 @@ def _variable_range(
     return (min(low, high), max(low, high))
 
 
+def _preset_numeric_range(value: object) -> tuple[float, float] | None:
+    if not isinstance(value, (list, tuple)) or len(value) < 2:
+        return None
+    values = [safe_metric(item) for item in value]
+    if any(not math.isfinite(item) for item in values):
+        return None
+    return (min(values), max(values))
+
+
+def _method_variable_ranges(
+    method_context: Mapping[str, object],
+    variable_ranges: dict[str, tuple[float, float]] | None,
+    preset_catalog: Mapping[str, object],
+) -> dict[str, tuple[float, float]]:
+    """Return shared ranges with method-specific physics ranges replaced.
+
+    The decision-space caller supplies ranges for the currently selected method.
+    Reusing those ranges for every method path can, for example, give an
+    unseeded-EHD row the conductivity range of a seeded plasma. Method-defining
+    variables therefore come from the preset named by each row context, while
+    shared geometry and target ranges remain caller-controlled.
+    """
+
+    ranges = dict(variable_ranges or {})
+    range_sources = (
+        ("magnetic_system", "magnetic_systems", "B_T", "B_T"),
+        ("plasma_method", "plasma_methods", "sigma_S_m", "sigma_S_m"),
+        (
+            "plasma_method",
+            "plasma_methods",
+            "interaction_thickness_m",
+            "delta_m",
+        ),
+        (
+            "plasma_method",
+            "plasma_methods",
+            "coupling_efficiency",
+            "eta",
+        ),
+    )
+    for context_key, family_key, preset_field, variable in range_sources:
+        selected = str(method_context.get(context_key, ""))
+        family_payload = preset_catalog.get(family_key, {})
+        if not isinstance(family_payload, Mapping):
+            continue
+        family = family_payload.get(family_key, {})
+        if not isinstance(family, Mapping):
+            continue
+        record = family.get(selected, {})
+        if not isinstance(record, Mapping):
+            continue
+        preset_range = _preset_numeric_range(record.get(preset_field))
+        if preset_range is not None:
+            ranges[variable] = preset_range
+    return ranges
+
+
 def _linear_grid(
     variable: str, count: int, variable_ranges: dict[str, tuple[float, float]] | None
 ) -> list[float]:
@@ -1340,18 +1464,27 @@ def build_method_parameter_sample(
     if len(contexts) > max_candidates:
         selected = sorted(rng.sample(range(len(contexts)), max_candidates))
         contexts = [contexts[index] for index in selected]
-    per_context = max(1, max_candidates // max(len(contexts), 1))
+    remaining_candidates = max_candidates - len(contexts)
+    per_context, remainder = divmod(remaining_candidates, len(contexts))
+    remainder_contexts = set(rng.sample(range(len(contexts)), remainder))
+    preset_catalog = load_all_presets()
     frames = []
     for index, (config, method_context) in enumerate(contexts):
+        extra_candidates = per_context + int(index in remainder_contexts)
         context_calculation_mode = method_context.get(
             "calculation_mode", calculation_mode
         )
         frame = build_parameter_sample(
             config,
             sampling_mode=numeric_sampling_mode,
-            sample_count=per_context,
+            # build_parameter_sample always emits its current/base row. Request
+            # at least one numeric row, then retain only this context's fair
+            # share of the overall row budget below.
+            sample_count=max(1, extra_candidates),
             random_seed=random_seed + index,
-            variable_ranges=variable_ranges,
+            variable_ranges=_method_variable_ranges(
+                method_context, variable_ranges, preset_catalog
+            ),
             mass_scaling_mode=mass_scaling_mode,
             calculation_mode=context_calculation_mode,
             entered_current_density_A_m2=entered_current_density_A_m2,
@@ -1365,13 +1498,13 @@ def build_method_parameter_sample(
             frame["design_id"] = frame["design_id"].map(
                 lambda value: f"M{index + 1:03d}-{value}"
             )
-        frames.append(frame)
+        frames.append(frame.head(1 + extra_candidates))
     if not frames:
         return pd.DataFrame()
     result = pd.concat(frames, ignore_index=True)
     result.attrs["sampled_method_combinations"] = len(contexts)
     result.attrs["total_method_combinations"] = sampled_method_space
-    return result.head(max_candidates)
+    return result
 
 
 def build_heatmap_grid(

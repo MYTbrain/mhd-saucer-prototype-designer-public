@@ -1,4 +1,8 @@
 pressure_targets:
+  accepted_checkout_20pa:
+    label: "20 Pa accepted provisional diagnostic checkout"
+    pressure_Pa: 20
+    authority_note: "Accepted diagnostic target over 0.05-0.10 m2; not achieved MHD pressure"
   weak_10pa:
     label: "10 Pa weak measurable pressure"
     pressure_Pa: 10

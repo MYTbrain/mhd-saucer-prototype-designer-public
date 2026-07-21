@@ -244,6 +244,31 @@ def test_parameter_sample_returns_expected_columns():
     assert set(df["plasma_method"]) == {"potassium_seeded_hot_air"}
 
 
+def test_parameter_sample_rows_retain_candidate_power_current_and_noise_inputs():
+    cfg = PrototypeConfig(
+        diameter_m=1.0,
+        target_pressure_Pa=100.0,
+        current_path_m=0.123,
+        specific_energy_Wh_kg=321.0,
+        specific_power_W_kg=6543.0,
+        power_electronics_specific_power_W_kg=4321.0,
+        max_current_density_A_m2=987_654.0,
+        max_voltage_V=876.0,
+        force_noise_N=0.0042,
+    )
+
+    df = build_parameter_sample(cfg, sample_count=1)
+    row = df.loc[df["current_selected"]].iloc[0]
+
+    assert row["current_path_m"] == pytest.approx(0.123)
+    assert row["specific_energy_Wh_kg"] == pytest.approx(321.0)
+    assert row["specific_power_W_kg"] == pytest.approx(6543.0)
+    assert row["power_electronics_specific_power_W_kg"] == pytest.approx(4321.0)
+    assert row["max_current_density_A_m2"] == pytest.approx(987_654.0)
+    assert row["max_voltage_V"] == pytest.approx(876.0)
+    assert row["force_noise_N"] == pytest.approx(0.0042)
+
+
 def test_heatmap_grid_returns_expected_shape():
     cfg = PrototypeConfig(diameter_m=1.0, target_pressure_Pa=100.0)
 
@@ -1293,6 +1318,91 @@ def test_method_family_sweep_produces_multiple_categories():
     assert df["design_id"].is_unique
 
 
+def test_method_family_numeric_samples_use_their_own_preset_ranges():
+    ehd = PrototypeConfig(
+        diameter_m=0.5,
+        target_pressure_Pa=100.0,
+        B_T=0.8,
+        sigma_S_m=1.0e-4,
+        interaction_thickness_m=0.002,
+        coupling_efficiency=0.01,
+    )
+    arc = PrototypeConfig(
+        diameter_m=0.5,
+        target_pressure_Pa=100.0,
+        B_T=2.0,
+        sigma_S_m=100.0,
+        interaction_thickness_m=0.03,
+        coupling_efficiency=0.3,
+    )
+
+    df = build_method_parameter_sample(
+        [
+            (
+                ehd,
+                {
+                    "plasma_method": "unseeded_ehd",
+                    "magnetic_system": "ndfeb_halbach",
+                },
+            ),
+            (
+                arc,
+                {
+                    "plasma_method": "arc_seeded_mhd",
+                    "magnetic_system": "pulsed_copper_coil",
+                },
+            ),
+        ],
+        numeric_sampling_mode="random multivariable sample",
+        max_candidates=12,
+        random_seed=3,
+        # Deliberately incompatible shared values. Method-defining variables
+        # must come from each selected preset instead of this caller range.
+        variable_ranges={
+            "B_T": (19.0, 20.0),
+            "sigma_S_m": (2000.0, 3000.0),
+            "delta_m": (0.7, 0.9),
+            "eta": (0.8, 0.9),
+        },
+    )
+
+    ehd_rows = df[df["plasma_method"] == "unseeded_ehd"]
+    arc_rows = df[df["plasma_method"] == "arc_seeded_mhd"]
+    assert ehd_rows["B_T"].between(0.2, 1.2).all()
+    assert ehd_rows["sigma_S_m"].between(1.0e-6, 1.0e-2).all()
+    assert ehd_rows["delta_m"].between(0.0005, 0.01).all()
+    assert ehd_rows["eta"].between(0.001, 0.05).all()
+    assert arc_rows["B_T"].between(0.5, 8.0).all()
+    assert arc_rows["sigma_S_m"].between(10.0, 1000.0).all()
+    assert arc_rows["delta_m"].between(0.005, 0.1).all()
+    assert arc_rows["eta"].between(0.05, 0.7).all()
+
+
+def test_method_candidate_budget_represents_every_context_before_extra_samples():
+    configs = [
+        (
+            PrototypeConfig(diameter_m=0.5, target_pressure_Pa=100.0),
+            {"plasma_method": f"p{index}"},
+        )
+        for index in range(5)
+    ]
+
+    df = build_method_parameter_sample(
+        configs,
+        numeric_sampling_mode="random multivariable sample",
+        max_candidates=7,
+        random_seed=3,
+    )
+
+    counts = df.groupby("plasma_method").size()
+    assert len(df) == 7
+    assert set(counts.index) == {f"p{index}" for index in range(5)}
+    assert counts.min() == 1
+    assert counts.max() == 2
+    assert df.attrs["total_method_combinations"] == 5
+    assert df.attrs["sampled_method_combinations"] == 5
+
+
 def test_broad_method_comparison_is_capped():
     configs = [
         (
@@ -1309,7 +1419,8 @@ def test_broad_method_comparison_is_capped():
         random_seed=1,
     )
 
-    assert len(df) <= 7
+    assert len(df) == 7
+    assert df["plasma_method"].nunique() == 7
     assert df.attrs["total_method_combinations"] == 20
     assert df.attrs["sampled_method_combinations"] == 7
 

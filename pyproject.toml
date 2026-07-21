@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mhd-saucer-prototype-designer"
-version = "0.2.0"
+version = "0.4.0"
 description = "Prototype-first MHD saucer design and scaling calculator for 0.3-4 m test articles."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ dependencies = [
   "numpy>=1.24",
   "pandas>=2.0",
   "pyyaml>=6.0",
-  "streamlit>=1.30",
+  "streamlit>=1.59,<2",
   "plotly>=5.18",
   "jsonschema>=4.21",
   "rfc8785>=0.1.4",
@@ -49,11 +49,14 @@ files = [
 "scripts/promote_authoritative_package.py" = ["E402"]
 
 [tool.setuptools.packages.find]
-include = ["mhd_saucer*"]
+include = ["mhd_saucer*", "presets"]
 
 [tool.setuptools.package-data]
 mhd_saucer = [
   "data/authoritative/*.json",
   "data/authoritative/*.zip",
+  "data/research/*.csv",
+  "data/research/*.json",
   "hover_closure/schemas/*.json",
 ]
+presets = ["*.yaml"]

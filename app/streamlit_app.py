@@ -96,6 +96,10 @@ from mhd_saucer.recipes import (
     candidate_recipe_payload,
     find_candidate_by_design_id,
 )
+from mhd_saucer.research_frontier import (
+    ResearchBundleError,
+    load_research_frontier,
+)
 from mhd_saucer.reporting import solution_summary
 from mhd_saucer.robust_ranking import (
     EVIDENCE_TIERS,
@@ -179,6 +183,12 @@ from app.hover_closure_views import (
     render_run_and_export_panel,
     render_scientific_status,
     render_search_scope,
+)
+from app.research_views import (
+    render_candidate_research_context,
+    render_measurement_gap_context,
+    render_research_status,
+    render_research_summary,
 )
 from app.ux_scorecard import (
     current_app_ux_context,
@@ -695,6 +705,32 @@ def solver_power_architecture(power_key: str, power_record: dict[str, Any]) -> s
     return "tethered_external"
 
 
+def test_goal_workflow_updates(
+    goal: dict[str, Any], available_power_keys: set[str]
+) -> dict[str, str]:
+    """Return the workflow defaults explicitly required by a test-goal preset."""
+
+    updates: dict[str, str] = {}
+    if bool(goal.get("hover_required", False)):
+        updates["calculation_mode"] = "Hover-margin analysis"
+    elif goal.get("target_pressure_Pa") is not None:
+        updates["calculation_mode"] = "Solve required current/power for target pressure"
+    requested_power = goal.get("power_architecture")
+    if isinstance(requested_power, str) and requested_power in available_power_keys:
+        updates["power_key"] = requested_power
+    return updates
+
+
+def apply_test_goal_workflow_updates() -> None:
+    """Apply goal-declared workflow fields when the goal selector changes."""
+
+    goal_key = st.session_state.get("test_goal_key")
+    goal = test_goals.get(goal_key, {})
+    updates = test_goal_workflow_updates(goal, set(power_architectures))
+    for key, value in updates.items():
+        st.session_state[key] = value
+
+
 def collect_risk_flags(*records: dict[str, Any]) -> list[str]:
     flags: list[str] = []
     for record in records:
@@ -1199,6 +1235,11 @@ def mass_breakdown_rows(solution: PrototypeSolution) -> pd.DataFrame:
             {
                 "item": "Tether-supported mass",
                 "mass_kg": mb.tether_supported_mass_kg,
+                "kind": "component",
+            },
+            {
+                "item": "Onboard power-buffer mass",
+                "mass_kg": mb.power_buffer_mass_kg,
                 "kind": "component",
             },
             {
@@ -2957,6 +2998,44 @@ def objective_metric_from_target(target: str) -> str:
     }.get(target, "lift_kg_per_kW")
 
 
+def grid_search_objective_from_target(target: str) -> str:
+    """Map the UI metric onto the closest supported legacy grid-search objective."""
+
+    metric = objective_metric_from_target(target)
+    return {
+        "lift_kg_per_kW": "best_scaling_path",
+        "tethered_hover_margin_kg": "minimum_tethered_hover_power",
+        "untethered_hover_margin_kg": "minimum_untethered_gap",
+        "measurement_snr": "max_b_odd_force",
+        "required_current_density_A_m2": "max_pressure_density",
+    }.get(metric, "best_scaling_path")
+
+
+def rank_small_optimizer_results(
+    solutions: list[PrototypeSolution], target: str
+) -> list[PrototypeSolution]:
+    """Apply the selected UI metric exactly after the legacy grid evaluation."""
+
+    metric = objective_metric_from_target(target)
+    lower_is_better = metric_is_lower_better(metric)
+
+    def ranking_key(solution: PrototypeSolution) -> tuple[bool, bool, float]:
+        row = solution_dashboard_row(solution)
+        try:
+            value = float(row.get(metric, float("nan")))
+        except (TypeError, ValueError):
+            value = float("nan")
+        finite = math.isfinite(value)
+        score = -value if lower_is_better else value
+        return (
+            not bool(row.get("infeasible", False)),
+            finite,
+            score if finite else 0.0,
+        )
+
+    return sorted(solutions, key=ranking_key, reverse=True)
+
+
 def method_context(
     test_goal_key: str,
     scale_key: str,
@@ -3099,6 +3178,11 @@ def config_for_method_path(
                 "power_electronics_specific_power_W_kg",
                 base_config.power_electronics_specific_power_W_kg,
             )
+        ),
+        power_buffer_mass_kg=(
+            base_config.power_buffer_mass_kg
+            if live_power
+            else float(power_record.get("buffer_mass_kg", 0.0))
         ),
         tether_length_m=base_config.tether_length_m
         if live_power
@@ -3400,6 +3484,11 @@ def cached_authoritative_stage1(
     return package, state, golden, pilot, evaluations
 
 
+@st.cache_resource(show_spinner=False)
+def cached_research_frontier():
+    return load_research_frontier()
+
+
 st.set_page_config(page_title="MHD Saucer Prototype Designer", layout="wide")
 inject_design_system(st)
 
@@ -3439,6 +3528,17 @@ except (
 ) as exc:
     authoritative_error = exc
 
+research_frontier = None
+research_error: Exception | None = None
+try:
+    research_frontier = cached_research_frontier()
+except ResearchBundleError as exc:
+    research_error = exc
+except Exception as exc:  # Research failures must never take down the core tool.
+    research_error = ResearchBundleError(
+        f"Unexpected research snapshot failure: {type(exc).__name__}: {exc}"
+    )
+
 presets = load_all_presets()
 test_goals = preset_family(presets, "test_goals")
 prototype_scales = preset_family(presets, "prototype_scales")
@@ -3454,11 +3554,24 @@ initialize_heatmap_state()
 
 with st.sidebar:
     st.header("Workflow")
+    st.page_link(
+        "pages/1_Research_Atlas.py",
+        label="Research Atlas",
+        icon=":material/science:",
+    )
+    if research_frontier is not None:
+        st.caption(
+            f"{research_frontier.summary.resource_count:,} research resources; "
+            "display-only / uncredited"
+        )
+    elif research_error is not None:
+        st.caption("Research snapshot unavailable; core calculations unaffected")
     st.selectbox(
         "Test goal",
         list(test_goals.keys()),
         key="test_goal_key",
         format_func=lambda key: label_for(key, test_goals[key]),
+        on_change=apply_test_goal_workflow_updates,
     )
     st.selectbox(
         "Diameter exploration range",
@@ -3911,6 +4024,7 @@ cfg = PrototypeConfig(
     power_electronics_specific_power_W_kg=st.session_state[
         "electronics_specific_power"
     ],
+    power_buffer_mass_kg=float(power_arch.get("buffer_mass_kg", 0.0)),
     tether_length_m=st.session_state["tether_length"] if external_mode else 0.0,
     tether_resistance_ohm_per_m=st.session_state["tether_resistance"]
     if power_arch.get("include_tether_losses", False)
@@ -6988,6 +7102,21 @@ with pilot_program_tab:
                     "Order is qualitative and based only on how many current unresolved fields map to each contract measurement group; it is not a quantitative information-value claim."
                 )
 
+            if research_frontier is not None:
+                with st.expander(
+                    "Exact research gaps linked to these unresolved fields",
+                    expanded=False,
+                ):
+                    render_measurement_gap_context(
+                        research_frontier,
+                        canonical_reference.unresolved_fields,
+                    )
+            elif research_error is not None:
+                st.caption(
+                    "The bundled research gap register failed validation; the "
+                    "validated pilot contract remains available and unchanged."
+                )
+
         observed_controls = st.session_state.get("pilot_observed_controls", [])
         observed_human_inputs = st.session_state.get(
             "pilot_observed_institutional_inputs", []
@@ -7209,6 +7338,13 @@ with guided_optimizer_tab:
         ),
         unsafe_allow_html=True,
     )
+    if research_frontier is not None:
+        render_research_summary(research_frontier)
+    elif research_error is not None:
+        st.warning(
+            "The research snapshot failed validation, so research annotations are "
+            "disabled. The accepted package and core calculations are unaffected."
+        )
     render_run_and_export_panel(
         (current_workflow_signature(st.session_state), design_signature)
     )
@@ -8626,6 +8762,25 @@ with candidate_recipes_tab:
                 unsafe_allow_html=True,
             )
 
+        if research_frontier is not None:
+            with st.expander(
+                "Research context for this recipe - uncredited",
+                expanded=False,
+            ):
+                research_candidate = dict(primary_recipe)
+                research_candidate.setdefault(
+                    "measurement_key", st.session_state.get("measurement_key")
+                )
+                render_candidate_research_context(
+                    research_frontier,
+                    research_candidate,
+                )
+        elif research_error is not None:
+            st.caption(
+                "Research context is unavailable because the bundled snapshot "
+                "failed validation; recipe calculations are unchanged."
+            )
+
         st.markdown("**Top exploratory candidates**")
         primary_cards = build_top_candidate_cards(
             filtered_df, decision_objective, limit=3
@@ -8800,6 +8955,15 @@ with scientific_contract_tab:
                 width="stretch",
                 hide_index=True,
             )
+        st.divider()
+        if research_frontier is not None:
+            render_research_status(research_frontier)
+        elif research_error is not None:
+            st.error(
+                "The bundled research frontier failed validation. Research views "
+                "are disabled, while the accepted scientific contract remains valid."
+            )
+            st.caption(f"{type(research_error).__name__}: {research_error}")
         st.warning(
             "This contract supports evidence-bounded diagnostic exploration only. It does not authorize a physical build."
         )
@@ -9176,6 +9340,7 @@ with overview_tab:
         )
         if st.button("Run small optimizer"):
             try:
+                small_optimizer_target = st.session_state["optimization_target"]
                 results = grid_search(
                     cfg,
                     diameters_m=[0.3, 0.5, 1.0, 2.0],
@@ -9199,7 +9364,9 @@ with overview_tab:
                         100,
                         max(1.0, min(sol.pressure_Pa, UI_NUMERIC_CAP)),
                     ],
+                    objective=grid_search_objective_from_target(small_optimizer_target),
                 )
+                results = rank_small_optimizer_results(results, small_optimizer_target)
                 rows = [solution_summary(s) for s in results[:80]]
                 df = pd.DataFrame(rows)
                 st.dataframe(df.head(20), width="stretch")

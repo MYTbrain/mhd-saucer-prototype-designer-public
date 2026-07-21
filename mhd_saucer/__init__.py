@@ -1,6 +1,6 @@
 """MHD saucer prototype designer physics kernel."""
 
-__version__ = "0.2.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "authoritative_package",
@@ -15,5 +15,8 @@ __all__ = [
     "pilot_program",
     "power",
     "magnetics",
+    "research_bridge",
+    "research_frontier",
+    "research_inference",
     "scientific_state",
 ]

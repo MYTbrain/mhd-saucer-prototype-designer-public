@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Art's Parts boundary-interface research context",
+  "authority": {
+    "role": "display_only_test_design_context",
+    "calculation_authority": false,
+    "propulsion_credit": false,
+    "structural_credit": false,
+    "field_generation_credit": false,
+    "power_generation_credit": false
+  },
+  "documents": [
+    {
+      "title": "Art's Parts as a Field-Sensitive Boundary-Interface Material",
+      "version": "3.14",
+      "date": "2026-07",
+      "pages": 32,
+      "status": "conditional engineering hypothesis",
+      "source_filename": "artsparts_boundary_skin_whitepaper_v3_14.pdf",
+      "sha256": "ea2444f78e0338eee7ccb3f1093404ca93253fe969ba529f37c07039a3dec03f"
+    },
+    {
+      "title": "Supplementary Material for v3.14",
+      "version": "3.14",
+      "date": "2026-07",
+      "pages": 6,
+      "status": "comparator and audit material",
+      "source_filename": "artsparts_boundary_skin_whitepaper_v3_14_supplement.pdf",
+      "sha256": "4ba05d905afe075fb010c44b2d9c073b4bf461fd7b7adbb16cb36edae7bc3b01"
+    },
+    {
+      "title": "MHD-in-Air / Boundary-Skin Research Handoff",
+      "date": "2026",
+      "status": "project synthesis; not primary evidence",
+      "source_filename": "mhd_air_boundary_skin_handoff.md",
+      "sha256": "554b57ada57a12fb08c89eb3250914c90fb528fae41ed04d48143e2ad42d28bd"
+    },
+    {
+      "title": "Portable Research Brief: Large-Area Ionized Boundary Layer / MHD Saucer Concept",
+      "date": "2026",
+      "status": "project synthesis; not primary evidence",
+      "source_filename": "mhd_saucer_conversation_brief.md",
+      "sha256": "2aee7d3b4f224668667c67fce04ff9bbd3e48282f2ed8fd7ad8025c0d63fb7b2"
+    }
+  ],
+  "claim_scope": [
+    "The specimen can be tested as a candidate field-sensitive boundary interface.",
+    "The reported heterogeneous phases motivate impedance, emission, thermal-switching, and plasma-onset measurements.",
+    "Raman and THz overlaps identify measurement windows, not phase identity or operational function.",
+    "A boundary layer could be useful only as one interface inside a larger system."
+  ],
+  "non_claims": [
+    "No provenance or non-human-origin conclusion.",
+    "No complete propulsion, power, or inertial-control system.",
+    "No demonstrated THz metamaterial.",
+    "No steady craft-scale 100-200 T solid-hull field.",
+    "No direct force, mass, structural, field, or power credit in the prototype solver."
+  ],
+  "hypotheses": [
+    {
+      "ingredient_ids": ["I02", "I05"],
+      "observation": "Quartz/Si-O-clad Au wire-like features, bow-tie-like nanoscale features, and Zn-rich regions",
+      "candidate_role": "Field concentration, emission, microelectrode, or current-placement interface",
+      "required_confirmation": "FIB/TEM cross-section, conductor continuity, conductive-AFM, controlled gas I-V and optical-emission comparison",
+      "credit_state": "DISPLAY_ONLY",
+      "source_locators": [
+        "artsparts_boundary_skin_whitepaper_v3_14.pdf pp. 6-10 and 14-18 (microscopy, EDS, and wire-like/bow-tie feature discussion)",
+        "artsparts_boundary_skin_whitepaper_v3_14_supplement.pdf pp. 1-6 (comparator and audit material)"
+      ]
+    },
+    {
+      "ingredient_ids": ["I04"],
+      "observation": "Heterogeneous Mg-Zn, oxide/dielectric, Bi-rich, and defect regions",
+      "candidate_role": "Frequency-dependent surface impedance or defect-assisted absorption",
+      "required_confirmation": "Co-localized Raman, FTIR/THz-TDS, micro-XRD, bias- and temperature-dependent impedance versus controls",
+      "credit_state": "DISPLAY_ONLY",
+      "source_locators": [
+        "artsparts_boundary_skin_whitepaper_v3_14.pdf pp. 4, 14-18, and 21 (heterogeneous phases, Raman, and THz measurement windows)",
+        "artsparts_boundary_skin_whitepaper_v3_14_supplement.pdf pp. 1-6 (comparator and audit material)"
+      ]
+    },
+    {
+      "ingredient_ids": ["I10"],
+      "observation": "Pb-Bi minor-phase ratio near the eutectic and reported 11 A / 2 V delamination behavior",
+      "candidate_role": "Low-temperature thermal tripwire, reflow contact, fuse, or overload witness",
+      "required_confirmation": "Local Pb-Bi co-map, micro-DSC or nano-thermal event near 124-125 C, and operando morphology",
+      "credit_state": "BOUND_ONLY",
+      "source_locators": [
+        "artsparts_boundary_skin_whitepaper_v3_14.pdf pp. 6-10, 23, and 25-28 (Pb-Bi observations, eutectic comparison, and delamination report)"
+      ]
+    },
+    {
+      "ingredient_ids": ["I11"],
+      "observation": "Metal-backed heterogeneous laminate",
+      "candidate_role": "Boundary transducer layer rather than passive exposed hull or load-bearing structure",
+      "required_confirmation": "Equal-function installed laminate comparison including mass, adhesion, cycling, environment, and failure limits",
+      "credit_state": "MISSING_PACKAGE",
+      "source_locators": [
+        "artsparts_boundary_skin_whitepaper_v3_14.pdf pp. 2, 4, and 25-28 (material form, boundary-interface framing, and engineering limits)"
+      ]
+    },
+    {
+      "ingredient_ids": ["I12"],
+      "observation": "Patchy charging, multiple feature scales, and energy-dependent activation reports",
+      "candidate_role": "Test coupon for spatial spectroscopy, thermal switching, emission, and artifact-controlled plasma onset",
+      "required_confirmation": "Raw microscopy exports, repeat SEM/EDS/TEM, beam/coating/grounding controls, spectroscopy, and pre-registered falsifiers",
+      "credit_state": "DISPLAY_ONLY",
+      "source_locators": [
+        "artsparts_boundary_skin_whitepaper_v3_14.pdf pp. 6-10, 14-18, and 21 (charging, microscopy, spectroscopy, and activation hypotheses)",
+        "artsparts_boundary_skin_whitepaper_v3_14_supplement.pdf pp. 1-6 (artifact controls and comparator material)"
+      ]
+    },
+    {
+      "ingredient_ids": ["I06", "I07"],
+      "observation": "A 3.2-5.6 THz frequency band maps arithmetically to 114-200 T electron-cyclotron resonance",
+      "candidate_role": "Scaled lower-field RF/ECR test-design hypothesis only",
+      "required_confirmation": "Controlled f/B scaling at 0.1-1 T and 2.8-28 GHz after phase, impedance, and plasma-onset gates",
+      "credit_state": "REJECTED",
+      "source_locators": [
+        "artsparts_boundary_skin_whitepaper_v3_14.pdf pp. 21 and 23 (THz-band arithmetic and explicit limits on ECR interpretation)"
+      ]
+    }
+  ],
+  "decision_sequence": [
+    "Confirm local phase co-location.",
+    "Measure frequency-dependent impedance and thermal switching against controls.",
+    "Measure field-emission and plasma-onset thresholds against ordinary Mg-Zn/Pb-Bi controls.",
+    "Only after positive material gates, test scaled RF/ECR response and gas dependence.",
+    "Only after positive plasma and impedance results, measure force or flow with full artifact controls."
+  ],
+  "program_guardrails": [
+    "EAD remains the only credited force baseline.",
+    "MHD force remains zero-credit until reversible whole-device force and neutral-momentum closure are demonstrated.",
+    "Magnetic pressure is a stress equivalence, not lift credit.",
+    "The project state remains real_diagnostic_data_required and locked_not_authorized."
+  ]
+}

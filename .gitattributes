@@ -1,0 +1,7 @@
+# These artifacts are verified by exact SHA-256 identity. Never normalize EOLs.
+mhd_saucer/data/authoritative/accepted_package.json binary
+mhd_saucer/hover_closure/schemas/dpm_v0_1_0_handoff_draft.schema.json binary
+mhd_saucer/data/research/* binary
+
+# Preserve archive bytes and avoid meaningless text diffs.
+mhd_saucer/data/authoritative/*.zip binary

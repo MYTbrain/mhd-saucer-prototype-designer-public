@@ -5,14 +5,14 @@ plasma_methods:
     interaction_thickness_m: [0.0005, 0.002, 0.01]
     coupling_efficiency: [0.001, 0.01, 0.05]
     gas_temperature_K: [300, 500, 1000]
-    risk_flags: ["low conductivity", "likely EHD-dominated"]
+    risk_flags: ["low conductivity", "likely EHD-dominated", "bulk conductivity not directly measured"]
   ns_dbd:
     label: "Nanosecond DBD / thin plasma skin"
     sigma_S_m: [1.0e-5, 1.0e-3, 1.0e-1]
     interaction_thickness_m: [0.0005, 0.002, 0.02]
     coupling_efficiency: [0.001, 0.02, 0.10]
     gas_temperature_K: [300, 700, 1500]
-    risk_flags: ["thin-layer penalty", "likely not bulk MHD"]
+    risk_flags: ["thin-layer penalty", "likely not bulk MHD", "conductivity analogs are separate 2000 K pulse states"]
   rf_assisted_seeded:
     label: "RF-assisted seeded plasma"
     sigma_S_m: [0.1, 5.0, 40.0]
@@ -20,6 +20,7 @@ plasma_methods:
     coupling_efficiency: [0.02, 0.15, 0.50]
     gas_temperature_K: [1000, 1800, 2700]
     rf_power_fraction_of_ohmic: 0.5
+    risk_flags: ["RF and potassium bounds come from separate operating states", "no joined RF-seeded force point"]
   potassium_seeded_hot_air:
     label: "Potassium-seeded hot-air MHD"
     sigma_S_m: [5.0, 40.0, 100.0]
@@ -28,7 +29,7 @@ plasma_methods:
     gas_temperature_K: [2200, 2700, 3200]
     thermal_penalty: high
     seed_system_required: true
-    risk_flags: ["high temperature", "alkali chemistry", "electrode erosion"]
+    risk_flags: ["high temperature", "alkali chemistry", "electrode erosion", "40 S/m nominal exceeds reviewed 4.33-10 S/m separate-state bounds"]
   arc_seeded_mhd:
     label: "Arc-heated seeded MHD"
     sigma_S_m: [10.0, 100.0, 1000.0]
@@ -36,7 +37,7 @@ plasma_methods:
     coupling_efficiency: [0.05, 0.30, 0.70]
     gas_temperature_K: [2500, 4000, 8000]
     thermal_penalty: extreme
-    risk_flags: ["extreme heat", "arc artifacts", "electrode destruction"]
+    risk_flags: ["extreme heat", "arc artifacts", "electrode destruction", "100-1000 S/m values are sensitivity-only"]
   ideal_manual:
     label: "Ideal/manual plasma"
     sigma_S_m: [1.0, 100.0, 1000.0]

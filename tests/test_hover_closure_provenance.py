@@ -1,3 +1,11 @@
+import hashlib
+
+import pytest
+
+from mhd_saucer.hover_closure.packages import (
+    BUNDLED_DPM_SCHEMA_PATH,
+    EXPECTED_DPM_SCHEMA_SHA256,
+)
 from mhd_saucer.hover_closure.provenance import (
     DECLARED_IDENTITIES,
     FILE_PINS,
@@ -7,7 +15,31 @@ from mhd_saucer.hover_closure.provenance import (
 )
 
 
+def test_standalone_checkout_bundled_provenance_bytes_are_exact():
+    for key in ("prototype_accepted_registry", "prototype_accepted_zip"):
+        path, expected = FILE_PINS[key]
+        assert path.is_file(), f"missing bundled provenance file: {key}: {path}"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected
+
+    assert BUNDLED_DPM_SCHEMA_PATH.is_file()
+    assert (
+        hashlib.sha256(BUNDLED_DPM_SCHEMA_PATH.read_bytes()).hexdigest()
+        == EXPECTED_DPM_SCHEMA_SHA256
+    )
+
+
 def test_all_pinned_inputs_and_b002_inventory_verify_without_semantic_fixtures():
+    external_missing = [
+        f"{key}: {path}"
+        for key, (path, _) in FILE_PINS.items()
+        if key not in {"prototype_accepted_registry", "prototype_accepted_zip"}
+        and not path.is_file()
+    ]
+    if external_missing:
+        pytest.skip(
+            "external MHD/DPM/B-002 provenance roots are unavailable in this "
+            f"standalone checkout ({len(external_missing)} missing targets)"
+        )
     result = verify_pinned_provenance()
     assert result.matched_file_count == len(FILE_PINS) == 27
     assert result.accepted_package_validated is True

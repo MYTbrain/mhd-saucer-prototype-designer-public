@@ -59,6 +59,56 @@ def test_streamlit_app_config_path_smoke():
     assert app.session_state["parameter_heatmap_cell_labels"] is False
 
 
+def test_hover_test_goal_applies_declared_mode_and_power_without_locking_override():
+    app = AppTest.from_file("app/streamlit_app.py")
+    app.run(timeout=20)
+
+    selectbox_by_label(app, "Test goal").set_value("burst_untethered_hover").run(
+        timeout=30
+    )
+
+    assert len(app.exception) == 0
+    assert app.session_state["calculation_mode"] == "Hover-margin analysis"
+    assert app.session_state["power_key"] == "onboard_pulse"
+
+    selectbox_by_label(app, "Power architecture").set_value("tethered_external").run(
+        timeout=30
+    )
+
+    assert len(app.exception) == 0
+    assert app.session_state["power_key"] == "tethered_external"
+
+    selectbox_by_label(app, "Test goal").set_value("accepted_checkout").run(timeout=30)
+
+    assert len(app.exception) == 0
+    assert app.session_state["calculation_mode"] == (
+        "Solve required current/power for target pressure"
+    )
+
+
+def test_small_optimizer_receives_selected_ui_objective(monkeypatch):
+    import mhd_saucer.optimizer as optimizer
+
+    calls: list[str] = []
+    original_grid_search = optimizer.grid_search
+
+    def recording_grid_search(*args, **kwargs):
+        calls.append(kwargs["objective"])
+        return original_grid_search(*args, **kwargs)
+
+    monkeypatch.setattr(optimizer, "grid_search", recording_grid_search)
+    app = AppTest.from_file("app/streamlit_app.py")
+    app.run(timeout=20)
+
+    selectbox_by_label(app, "Optimization target").set_value(
+        "Maximize measurement SNR"
+    ).run(timeout=30)
+    button_by_label(app, "Run small optimizer").click().run(timeout=40)
+
+    assert len(app.exception) == 0
+    assert calls[-1] == "max_b_odd_force"
+
+
 def test_authoritative_stage1_status_panel_renders_from_validated_package():
     app = AppTest.from_file("app/streamlit_app.py")
 

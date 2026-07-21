@@ -1,12 +1,19 @@
-# Files Manifest
+# Key Files Manifest
+
+This is a curated orientation list, not an archive allowlist. Release source
+archives are assembled from all Git-tracked and nonignored project files so
+runtime support modules, schemas, deployment files, and tests are not omitted.
 
 - `.gitignore`
+- `.gitattributes`
 - `AGENTS.md`
 - `CODEX_START_PROMPT.txt`
 - `CODEX_START_PROMPT_OPTIMIZED.txt`
 - `FILES_MANIFEST.md`
 - `README.md`
 - `app/streamlit_app.py`
+- `app/pages/1_Research_Atlas.py`
+- `app/research_views.py`
 - `docs/ASSUMPTIONS_LEDGER.md`
 - `docs/CODEX_HANDOFF.md`
 - `docs/EQUATION_SPEC.md`
@@ -15,6 +22,11 @@
 - `docs/POWER_ARCHITECTURES.md`
 - `docs/PRESET_SCHEMA.md`
 - `docs/PRODUCT_REQUIREMENTS.md`
+- `docs/RESEARCH_FRONTIER_INTEGRATION.md`
+- `docs/RESEARCH_TRANSLATION_AUDIT.md`
+- `docs/RELEASE_NOTES_V0_3_0.md`
+- `docs/RELEASE_NOTES_V0_4_0.md`
+- `docs/RELEASE_VALIDATION_V0_4_0.md`
 - `docs/PROTOTYPE_TEST_PLAN.md`
 - `docs/SCALING_SPEC.md`
 - `docs/VALIDATION_CASES.md`
@@ -37,10 +49,24 @@
 - `mhd_saucer/power.py`
 - `mhd_saucer/presets.py`
 - `mhd_saucer/reporting.py`
+- `mhd_saucer/research_bridge.py`
+- `mhd_saucer/research_frontier.py`
+- `mhd_saucer/research_inference.py`
+- `mhd_saucer/data/research/all_inspected_sources_master.csv`
+- `mhd_saucer/data/research/boundary_skin_context.json`
+- `mhd_saucer/data/research/exact_research_gaps_all.csv`
+- `mhd_saucer/data/research/exact_research_gaps_frontier.csv`
+- `mhd_saucer/data/research/ingredient_atlas_frontier.csv`
+- `mhd_saucer/data/research/ingredient_atlas_history.csv`
+- `mhd_saucer/data/research/legacy_source_crosswalk.csv`
+- `mhd_saucer/data/research/research_manifest.json`
+- `mhd_saucer/data/research/research_opportunity_portfolio.csv`
+- `mhd_saucer/data/research/source_delta.csv`
 - `mhd_saucer/scaling.py`
 - `mhd_saucer/solver.py`
 - `mhd_saucer/tether.py`
 - `presets/current_drives.yaml`
+- `presets/__init__.py`
 - `presets/magnetic_systems.yaml`
 - `presets/measurement_setups.yaml`
 - `presets/plasma_methods.yaml`
@@ -49,12 +75,18 @@
 - `presets/prototype_scales.yaml`
 - `presets/test_goals.yaml`
 - `pyproject.toml`
+- `scripts/build_research_bundle.py`
+- `scripts/research_context/boundary_skin_context.json`
 - `tests/conftest.py`
 - `tests/test_geometry.py`
 - `tests/test_magnetics.py`
 - `tests/test_measurement.py`
 - `tests/test_mhd_force.py`
 - `tests/test_power.py`
+- `tests/test_research_bridge.py`
+- `tests/test_research_frontier.py`
+- `tests/test_research_inference.py`
+- `tests/test_research_views.py`
 - `tests/test_scaling.py`
 - `tests/test_solver.py`
 - `tests/test_validation_anchors.py`

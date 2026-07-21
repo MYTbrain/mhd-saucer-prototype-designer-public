@@ -69,7 +69,7 @@ def _load_canonical_study_record(
 def _print_study_report(study: Mapping[str, Any]) -> None:
     domain = study["search_domain"]
     estimator = study["confirmatory_estimator"]
-    print("Hover Closure Planner 0.2.0 / model 1.0.0")
+    print("Hover Closure Planner 0.4.0 / model 1.0.0")
     print("primary_confirmatory_estimator=F_BI")
     print(f"primary_formula={estimator['formula']}")
     print("confirmatory_design=randomized_complete_four_state_B_I_blocks")

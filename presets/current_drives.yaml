@@ -5,21 +5,21 @@ current_drives:
     max_current_density_A_m2: 1.0e7
     max_voltage_V: 100000
     electrode_loss_fraction: 0.25
-    risk_flags: ["electrode erosion", "sheath voltage drop"]
+    risk_flags: ["electrode erosion", "sheath voltage drop", "current-density cap is numerical not empirical"]
   segmented_electrodes:
     label: "Segmented surface electrodes"
     current_path_m: [0.002, 0.01, 0.05]
     max_current_density_A_m2: 5.0e6
     max_voltage_V: 50000
     electrode_loss_fraction: 0.35
-    risk_flags: ["segmentation complexity", "edge arcing"]
+    risk_flags: ["segmentation complexity", "edge arcing", "5e6 A/m2 cap exceeds closest reviewed 7000 A/m2 hot seeded result", "complete signed current return unresolved"]
   inductive_drive:
     label: "Inductive / transformer current drive"
     current_path_m: [0.01, 0.10, 0.50]
     max_current_density_A_m2: 1.0e6
     max_voltage_V: 200000
     electrode_loss_fraction: 0.10
-    risk_flags: ["current closure uncertainty", "RF/EMI burden"]
+    risk_flags: ["current closure uncertainty", "RF/EMI burden", "closest electrodeless record is low-pressure argon extraction"]
   ideal_current_drive:
     label: "Ideal current drive"
     current_path_m: [0.005, 0.02, 0.10]

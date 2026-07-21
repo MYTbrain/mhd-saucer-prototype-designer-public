@@ -54,6 +54,7 @@ class PrototypeConfig:
     specific_energy_Wh_kg: float = 200.0
     specific_power_W_kg: float = 1500.0
     power_electronics_specific_power_W_kg: float = 3000.0
+    power_buffer_mass_kg: float = 0.0
 
     tether_length_m: float = 3.0
     tether_resistance_ohm_per_m: float = 0.001
@@ -317,6 +318,12 @@ def solve_prototype(
             "INFEASIBLE_HOVER_GAP",
             numeric_flags,
         )
+        power_buffer_mass = _bounded_nonnegative(
+            config.power_buffer_mass_kg,
+            config.max_onboard_gross_mass_kg,
+            "INFEASIBLE_HOVER_GAP",
+            numeric_flags,
+        )
         margin_base = _safe_sum(
             [
                 dry_mass,
@@ -326,6 +333,7 @@ def solve_prototype(
                 thermal_mass,
                 instrumentation_mass,
                 tether_supported_mass,
+                power_buffer_mass,
                 onboard_power_mass,
             ],
             numeric_flags,
@@ -346,6 +354,7 @@ def solve_prototype(
             thermal_mass_kg=thermal_mass,
             instrumentation_mass_kg=instrumentation_mass,
             tether_supported_mass_kg=tether_supported_mass,
+            power_buffer_mass_kg=power_buffer_mass,
             onboard_power_mass_kg=onboard_power_mass,
             margin_mass_kg=margin_mass,
         )
